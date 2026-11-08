@@ -9,7 +9,7 @@ const masterdataRoutes: RouteObject[] = [
         HydrateFallback: Loading,
         lazy: async () => {
             const { default: MuseumSearch } = await import(
-                "./Museum/MuseumSearch2"
+                "./Museum/MuseumSearch"
             );
 
             return { Component: MuseumSearch };

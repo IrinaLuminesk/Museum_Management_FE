@@ -246,6 +246,62 @@ export class AllcodeClient {
         }
         return Promise.resolve<APIResponse_Model>(null as any);
     }
+
+    /**
+     * @param allcode_Id (optional) 
+     * @return OK
+     */
+    aLLCODE_DELETE(allcode_Id: number | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_DELETE?";
+        if (allcode_Id === null)
+            throw new globalThis.Error("The parameter 'allcode_Id' cannot be null.");
+        else if (allcode_Id !== undefined)
+            url_ += "Allcode_Id=" + encodeURIComponent("" + allcode_Id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: AxiosRequestConfig = {
+            method: "POST",
+            url: url_,
+            headers: {
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processALLCODE_DELETE(_response);
+        });
+    }
+
+    protected processALLCODE_DELETE(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
 }
 
 export class MuseumClient {
@@ -647,7 +703,7 @@ export class Allcode_model implements IAllcode_model {
     pageSize?: number;
     sortColumn?: string | undefined;
     sortDirection?: string | undefined;
-    aLLCODE_ID?: number;
+    aLLCODE_ID?: number | undefined;
     cDNAME?: string | undefined;
     cDTYPE?: string | undefined;
     cD_VAL?: string | undefined;
@@ -703,7 +759,7 @@ export interface IAllcode_model {
     pageSize?: number;
     sortColumn?: string | undefined;
     sortDirection?: string | undefined;
-    aLLCODE_ID?: number;
+    aLLCODE_ID?: number | undefined;
     cDNAME?: string | undefined;
     cDTYPE?: string | undefined;
     cD_VAL?: string | undefined;

@@ -3,6 +3,7 @@ import Layout from "./scenes/global/Layout";
 import Loading from "./scenes/global/Loading";
 import RouteError from "./scenes/global/RouteError";
 import masterdataRoutes from "./modules/masterData/masterData.routes";
+import configurationManagementRoutes from "./modules/configurationManagement/configurationManagement.routes";
 const router = createBrowserRouter([
     {
         element: <Layout />,
@@ -20,7 +21,7 @@ const router = createBrowserRouter([
             },
 
             ...masterdataRoutes,
-
+            ...configurationManagementRoutes,
             {
                 path: "*",
                 element: <RouteError />,

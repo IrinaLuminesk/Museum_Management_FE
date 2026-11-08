@@ -1,8 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { Column, ApiResponse, BaseQueryParams, SortDirection } from './types';
 
-import { TableContainer, Table, TableHead, TableRow, TableCell, TableSortLabel, TableBody, Typography, Alert, TablePagination } from '@mui/material';
-
+import { TableContainer, Table, TableHead, TableRow, TableCell, TableSortLabel, TableBody, Typography, Alert, TablePagination, Tooltip } from '@mui/material';
 // 1. Add externalFilters to the Props interface
 export interface DataTableProps<T, TParams extends BaseQueryParams> {
     columns: Column<T>[];
@@ -103,7 +102,6 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                                 <TableCell
                                     key={col.key}
                                     sortDirection={sortColumn === col.key ? sortDirection : false}
-                                    // sx={{ backgroundColor: 'grey.100', fontWeight: 'bold' }}
                                     sx={{
                                         backgroundColor: 'blueAccent.500',
                                         fontWeight: 'bold',
@@ -165,7 +163,7 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                             data.map((row, rowIndex) => (
                                 <TableRow
                                     hover
-                                    key={row.mUSEUM_ID ?? rowIndex}
+                                    key={rowIndex}
                                     sx={{ '&:last-child td, &:last-child th': { borderBottom: 0 } }}
                                 >
                                     {columns.map((col, colIndex) => (

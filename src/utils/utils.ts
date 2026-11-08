@@ -65,3 +65,11 @@ export function DownloadFile(base64Data) {
     document.body.removeChild(link);
     window.URL.revokeObjectURL(url);
 };
+
+export function isNumeric(val: string): boolean {
+    if(!val)
+    {
+        return false;
+    }
+    return val.trim() !== '' && !isNaN(Number(val));
+}

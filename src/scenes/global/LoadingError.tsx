@@ -7,7 +7,7 @@ import {
 } from "@mui/material";
 import { useRouteError, isRouteErrorResponse, useNavigate } from "react-router-dom";
 
-function LoadingError({defaultMessage}) {
+function LoadingError({defaultMessage = ""}) {
     const error = useRouteError();
     const navigate = useNavigate();
 
