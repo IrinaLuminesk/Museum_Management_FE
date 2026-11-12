@@ -16,7 +16,9 @@ export interface ApiResponse<T> {
 }
 
 export interface Column<T> {
-  key: string;
+  id: string,
+  key: string,
+  checkbox?: boolean,
   header: string;
   sortable?: boolean;
   width?: string | number,
@@ -24,9 +26,23 @@ export interface Column<T> {
   render?: (row: T) => React.ReactNode;
 }
 
+// export interface DataTableProps<T, TParams extends BaseQueryParams> {
+//   columns: Column<T>[];
+//   fetchData: (params: TParams) => Promise<ApiResponse<T>>;
+//   initialPageSize?: number;
+//   initialParams?: Partial<TParams>;
+// }
+
 export interface DataTableProps<T, TParams extends BaseQueryParams> {
   columns: Column<T>[];
   fetchData: (params: TParams) => Promise<ApiResponse<T>>;
   initialPageSize?: number;
-  initialParams?: Partial<TParams>;
+  initialSortColumn?: string;
+  initialSortDirection?: SortDirection;
+  externalFilters?: Record<string, any>;
+
+  getRowId?: (row: T) => string | number; //Dùng để lấy id cho check box trong trường hợp có sử dụng checkbox
+
+  selected?: T[]; //Dùng để lưu trữ các object được user check trong trường hợp sử dụng checkbox 
+  setSelected?: React.Dispatch<React.SetStateAction<T[]>>; //Dùng để set các object được user check trong trường hợp sử dụng checkbox
 }

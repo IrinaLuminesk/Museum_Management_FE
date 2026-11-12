@@ -5,10 +5,11 @@ import { Box, Card, CardContent, CardHeader, Grid, TextField, Button, Link } fro
 import { DataTable } from '../../../components/DataTables/DataTable';
 import type { Column } from '../../../components/DataTables/types';
 import { useNavigate } from "react-router-dom";
-
+import { useNotification } from '../../../scenes/global/Snackbar';
 import { Allcode_model, type IAllcode_model } from '../../../api/api-client';
 import { _AllcodeService } from '../../../api/apiClient';
 
+import { DeleteConfirmationModal } from '../../../components/DeleteConfirmationModal/DeleteConfirmationModal';
 
 function AllcodeSearch() {
     const navigate = useNavigate()
@@ -49,7 +50,7 @@ function AllcodeSearch() {
     }, [appliedSearch]);
 
     async function handleSearch() {
-        setAppliedSearch(searchParams);
+        setAppliedSearch({...searchParams});
     }
 
     function handleClear() {
@@ -68,6 +69,16 @@ function AllcodeSearch() {
     // Các cột trong table
     const columns: Column<IAllcode_model>[] = [
         {
+            id: 'ALLCODE_ID_Check',
+            key: 'ALLCODE_ID',
+            header: 'Allcode Id',
+            sortable: true,
+            width: 50,
+            minWidth: 50,
+            checkbox: true
+        },
+        {
+            id: 'ALLCODE_ID',
             key: 'ALLCODE_ID',
             header: 'Allcode Id',
             sortable: true,
@@ -84,6 +95,7 @@ function AllcodeSearch() {
             ),
         },
         {
+            id: 'CDNAME',
             key: 'CDNAME',
             header: 'CD Name',
             sortable: true,
@@ -91,6 +103,7 @@ function AllcodeSearch() {
             minWidth: 140,
         },
         {
+            id: 'CDTYPE',
             key: 'CDTYPE',
             header: 'CD Type',
             sortable: true,
@@ -98,6 +111,7 @@ function AllcodeSearch() {
             minWidth: 140,
         },
         {
+            id: "CD_VAL",
             key: 'CD_VAL',
             header: 'CD Val',
             sortable: true,
@@ -105,12 +119,51 @@ function AllcodeSearch() {
             minWidth: 120,
         },
         {
+            id: "CONTENT",
             key: 'CONTENT',
             header: 'Content',
             sortable: true
         }
     ];
 
+    const [selected, setSelected] = useState<IAllcode_model[]>([]);
+
+    const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+    const modalColumns: Column<IAllcode_model>[] = [
+        {
+            id: 'ALLCODE_ID',
+            key: 'ALLCODE_ID',
+            header: 'Allcode Id',
+            sortable: true,
+            width: 50,
+            minWidth: 50,
+        },
+        ...columns.filter(
+            (x) => !["ALLCODE_ID_Check", "ALLCODE_ID"].includes(x.id)
+        ),
+    ];
+    const handleDelete = () => {
+        setIsModalOpen(true);
+    };
+    const { showNotification } = useNotification();
+    const handleDeleteProceed = async () => {
+        const allcode_id = selected.map((x) => x.ALLCODE_ID).filter(x => x != null && x !== "");
+        if(allcode_id.length != 0)
+        {
+            const result = await _AllcodeService.aLLCODE_DELETE(allcode_id.join(","));
+            showNotification({
+                title: result.responseCode != 200 ? "Save fail" : "Save success",
+                message: result.responseMessage,
+                severity: result.responseCode != 200 ? "error" : "success",
+            });
+            setSelected([]);
+            handleSearch();
+        }
+        if (document.activeElement instanceof HTMLElement) {
+            document.activeElement.blur();
+        }
+        setIsModalOpen(false);
+    };
     return (
         <>
             <Box sx={{
@@ -123,9 +176,18 @@ function AllcodeSearch() {
                 gap: 2,
             }}>
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', gap: 1 }}>
+                    <Button variant="contained" color="error"
+                        onClick={() => { handleDelete() }}
+                        disabled={selected.length == 0 ? true : false}
+                    >
+                        Delete
+                    </Button>
                     <Button variant="contained" color="success" onClick={() => {navigate("/ConfigurationManagement/Allcode/Create")}}>
                         Create
                     </Button>
+                    {/* <Button variant="contained" color="error" onClick={() => setIsModalOpen(true)}>
+                        Delete Selected Items
+                    </Button> */}
                 </Box>
                 
                 {/* Search Area */}
@@ -149,7 +211,6 @@ function AllcodeSearch() {
                                 <Grid size={{ xs: 12, md: 4 }}>
                                     <TextField
                                         fullWidth
-                                        type="number"
                                         size="small"
                                         label="Allcode Id"
                                         placeholder="Enter Allcode Id"
@@ -163,7 +224,7 @@ function AllcodeSearch() {
                                         onChange={(event) =>{
                                             setSearchParams((prev) => ({
                                                 ...prev,
-                                                aLLCODE_ID: event.target.value === '' ? null : Number(event.target.value),
+                                                aLLCODE_ID: event.target.value,
                                             }))}
                                         }
                                     />
@@ -271,12 +332,21 @@ function AllcodeSearch() {
                                 fetchData={handleFetchAllcodeData}
                                 externalFilters={appliedSearch}
                                 initialPageSize={10}
+                                getRowId={(row) => row.ALLCODE_ID}
+                                selected={selected}
+                                setSelected={setSelected}
                             />
                         </Box>
                     </CardContent>
                 </Card>
-
             </Box>
+            <DeleteConfirmationModal
+                open={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onConfirm={handleDeleteProceed}
+                items={selected}
+                columns={modalColumns}
+            />
         </>
     )
 }

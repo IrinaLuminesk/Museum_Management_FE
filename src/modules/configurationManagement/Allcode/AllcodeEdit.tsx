@@ -80,7 +80,7 @@ function AllcodeEdit() {
             return;
         }
         setSubmitted(true);
-        const editResult = await _AllcodeService.aLLCODE_EDIT(new Allcode_model(allcode));
+        const editResult = await _AllcodeService.aLLCODE_EDIT(allcode);
         showNotification({
             title: editResult.responseCode != 200 ? "Save fail" : "Save success",
             message: editResult.responseMessage,
@@ -282,7 +282,7 @@ function AllcodeEdit() {
                 </Box>
                 <Card elevation={2}>
                     <CardHeader
-                        title="Allcode Create"
+                        title={"Edit " + allcode?.ALLCODE_ID ?? ""}
                         sx={{
                             bgcolor: 'primary.main',
                             color: 'primary.contrastText',
@@ -298,30 +298,31 @@ function AllcodeEdit() {
                                         fullWidth
                                         size="small"
                                         label="Allcode Id"
-                                        value={allcode.ALLCODE_ID ?? ''}
+                                        value={allcode?.ALLCODE_ID ?? ""}
                                         disabled={true}
                                     />
                                 </Grid>
 
-                                {/* <Grid size={{ xs: 12, md: 4 }}>
+                                <Grid size={{ xs: 12, md: 4 }}>
                                     <TextField
                                         fullWidth
                                         size="small"
                                         label="CD Name"
                                         placeholder="Enter CD Name"
+                                        value={allcode?.CDNAME ?? ""}
                                         onChange={(event) => {
                                             const value = event.target.value;
 
                                             setAllcode((prev) => ({
                                                 ...prev,
-                                                cDNAME: value,
+                                                CDNAME: value,
                                             }));
 
                                             isEmpty2(setSubmitted, value)
                                         }}
-                                        error={getFieldError(allcode?.cDNAME)}
+                                        error={getFieldError(allcode?.CDNAME)}
                                         helperText={getFieldHelperText(
-                                            allcode?.cDNAME,
+                                            allcode?.CDNAME,
                                             "CD Name"
                                         )}
                                     />
@@ -333,19 +334,20 @@ function AllcodeEdit() {
                                         size="small"
                                         label="CD Type"
                                         placeholder="Enter CD Type"
+                                        value={allcode?.CDTYPE ?? ""}
                                         onChange={(event) => {
                                             const value = event.target.value;
 
                                             setAllcode((prev) => ({
                                                 ...prev,
-                                                cDTYPE: value,
+                                                CDTYPE: value,
                                             }));
 
                                             isEmpty2(setSubmitted, value)
                                         }}
-                                        error={getFieldError(allcode?.cDTYPE)}
+                                        error={getFieldError(allcode?.CDTYPE)}
                                         helperText={getFieldHelperText(
-                                            allcode?.cDTYPE,
+                                            allcode?.CDTYPE,
                                             "CD Type"
                                         )}
                                     />
@@ -357,19 +359,20 @@ function AllcodeEdit() {
                                         size="small"
                                         label="CD Val"
                                         placeholder="Enter CD Val"
+                                        value={allcode?.CD_VAL ?? ""}
                                         onChange={(event) => {
                                             const value = event.target.value;
 
                                             setAllcode((prev) => ({
                                                 ...prev,
-                                                cD_VAL: value,
+                                                CD_VAL: value,
                                             }));
 
                                             isEmpty2(setSubmitted, value)
                                         }}
-                                        error={getFieldError(allcode?.cD_VAL)}
+                                        error={getFieldError(allcode?.CD_VAL)}
                                         helperText={getFieldHelperText(
-                                            allcode?.cD_VAL,
+                                            allcode?.CD_VAL,
                                             "CD Val"
                                         )}
                                     />
@@ -381,23 +384,24 @@ function AllcodeEdit() {
                                         size="small"
                                         label="Content"
                                         placeholder="Enter CD Val"
+                                        value={allcode?.CONTENT ?? ""}
                                         onChange={(event) => {
                                             const value = event.target.value;
 
                                             setAllcode((prev) => ({
                                                 ...prev,
-                                                cONTENT: value,
+                                                CONTENT: value,
                                             }));
 
                                             isEmpty2(setSubmitted, value)
                                         }}
-                                        error={getFieldError(allcode?.cONTENT)}
+                                        error={getFieldError(allcode?.CONTENT)}
                                         helperText={getFieldHelperText(
-                                            allcode?.cONTENT,
+                                            allcode?.CONTENT,
                                             "Content"
                                         )}
                                     />
-                                </Grid> */}
+                                </Grid>
 
 
                             </Grid>

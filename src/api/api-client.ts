@@ -195,7 +195,7 @@ export class AllcodeClient {
      * @param allcode_Id (optional) 
      * @return OK
      */
-    aLLCODE_GETBYID(allcode_Id: number | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    aLLCODE_GETBYID(allcode_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_GETBYID?";
         if (allcode_Id === null)
             throw new globalThis.Error("The parameter 'allcode_Id' cannot be null.");
@@ -251,7 +251,7 @@ export class AllcodeClient {
      * @param allcode_Id (optional) 
      * @return OK
      */
-    aLLCODE_DELETE(allcode_Id: number | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    aLLCODE_DELETE(allcode_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_DELETE?";
         if (allcode_Id === null)
             throw new globalThis.Error("The parameter 'allcode_Id' cannot be null.");
@@ -654,6 +654,594 @@ export class MuseumClient {
     }
 }
 
+export class PageClient {
+    protected instance: AxiosInstance;
+    protected baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(baseUrl?: string, instance?: AxiosInstance) {
+
+        this.instance = instance || axios.create();
+
+        this.baseUrl = baseUrl ?? "";
+
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    pAGE_SEARCH(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_SEARCH";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_SEARCH(_response);
+        });
+    }
+
+    protected processPAGE_SEARCH(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    pAGE_CREATE(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_CREATE";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_CREATE(_response);
+        });
+    }
+
+    protected processPAGE_CREATE(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    pAGE_EDIT(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_EDIT";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_EDIT(_response);
+        });
+    }
+
+    protected processPAGE_EDIT(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param page_Id (optional) 
+     * @return OK
+     */
+    pAGE_GETBYID(page_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_GETBYID?";
+        if (page_Id === null)
+            throw new globalThis.Error("The parameter 'page_Id' cannot be null.");
+        else if (page_Id !== undefined)
+            url_ += "Page_Id=" + encodeURIComponent("" + page_Id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: AxiosRequestConfig = {
+            method: "POST",
+            url: url_,
+            headers: {
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_GETBYID(_response);
+        });
+    }
+
+    protected processPAGE_GETBYID(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param page_Id (optional) 
+     * @return OK
+     */
+    pAGE_DELETE(page_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_DELETE?";
+        if (page_Id === null)
+            throw new globalThis.Error("The parameter 'page_Id' cannot be null.");
+        else if (page_Id !== undefined)
+            url_ += "Page_Id=" + encodeURIComponent("" + page_Id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: AxiosRequestConfig = {
+            method: "POST",
+            url: url_,
+            headers: {
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_DELETE(_response);
+        });
+    }
+
+    protected processPAGE_DELETE(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+}
+
+export class PermissionClient {
+    protected instance: AxiosInstance;
+    protected baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(baseUrl?: string, instance?: AxiosInstance) {
+
+        this.instance = instance || axios.create();
+
+        this.baseUrl = baseUrl ?? "";
+
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    permission_SEARCH(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/Permission_SEARCH";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPermission_SEARCH(_response);
+        });
+    }
+
+    protected processPermission_SEARCH(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    permission_CREATE(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/Permission_CREATE";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPermission_CREATE(_response);
+        });
+    }
+
+    protected processPermission_CREATE(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    permission_EDIT(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/Permission_EDIT";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPermission_EDIT(_response);
+        });
+    }
+
+    protected processPermission_EDIT(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param permission_Id (optional) 
+     * @return OK
+     */
+    permission_GETBYID(permission_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/Permission_GETBYID?";
+        if (permission_Id === null)
+            throw new globalThis.Error("The parameter 'permission_Id' cannot be null.");
+        else if (permission_Id !== undefined)
+            url_ += "Permission_Id=" + encodeURIComponent("" + permission_Id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: AxiosRequestConfig = {
+            method: "POST",
+            url: url_,
+            headers: {
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPermission_GETBYID(_response);
+        });
+    }
+
+    protected processPermission_GETBYID(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+
+    /**
+     * @param permission_Id (optional) 
+     * @return OK
+     */
+    permission_DELETE(permission_Id: string | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/Permission_DELETE?";
+        if (permission_Id === null)
+            throw new globalThis.Error("The parameter 'permission_Id' cannot be null.");
+        else if (permission_Id !== undefined)
+            url_ += "Permission_Id=" + encodeURIComponent("" + permission_Id) + "&";
+        url_ = url_.replace(/[?&]$/, "");
+
+        let options_: AxiosRequestConfig = {
+            method: "POST",
+            url: url_,
+            headers: {
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPermission_DELETE(_response);
+        });
+    }
+
+    protected processPermission_DELETE(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+}
+
 export class APIResponse_Model implements IAPIResponse_Model {
     responseCode?: number;
     responseMessage?: string | undefined;
@@ -703,7 +1291,7 @@ export class Allcode_model implements IAllcode_model {
     pageSize?: number;
     sortColumn?: string | undefined;
     sortDirection?: string | undefined;
-    aLLCODE_ID?: number | undefined;
+    aLLCODE_ID?: string | undefined;
     cDNAME?: string | undefined;
     cDTYPE?: string | undefined;
     cD_VAL?: string | undefined;
@@ -759,7 +1347,7 @@ export interface IAllcode_model {
     pageSize?: number;
     sortColumn?: string | undefined;
     sortDirection?: string | undefined;
-    aLLCODE_ID?: number | undefined;
+    aLLCODE_ID?: string | undefined;
     cDNAME?: string | undefined;
     cDTYPE?: string | undefined;
     cD_VAL?: string | undefined;
@@ -972,6 +1560,134 @@ export interface IMuseum_model {
     cREATE_DT_FROMDATE?: Date | undefined;
     cREATE_DT_TODATE?: Date | undefined;
     export?: boolean | undefined;
+}
+
+export class Page_model implements IPage_model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    pAGE_ID?: string | undefined;
+    pAGE_NAME?: string | undefined;
+    pAGE_ROUTE?: string | undefined;
+    pARENT_ID?: string | undefined;
+    pARENT_NAME?: string | undefined;
+
+    constructor(data?: IPage_model) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.pageNumber = _data["PageNumber"];
+            this.pageSize = _data["PageSize"];
+            this.sortColumn = _data["SortColumn"];
+            this.sortDirection = _data["SortDirection"];
+            this.pAGE_ID = _data["PAGE_ID"];
+            this.pAGE_NAME = _data["PAGE_NAME"];
+            this.pAGE_ROUTE = _data["PAGE_ROUTE"];
+            this.pARENT_ID = _data["PARENT_ID"];
+            this.pARENT_NAME = _data["PARENT_NAME"];
+        }
+    }
+
+    static fromJS(data: any): Page_model {
+        data = typeof data === 'object' ? data : {};
+        let result = new Page_model();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["PageNumber"] = this.pageNumber;
+        data["PageSize"] = this.pageSize;
+        data["SortColumn"] = this.sortColumn;
+        data["SortDirection"] = this.sortDirection;
+        data["PAGE_ID"] = this.pAGE_ID;
+        data["PAGE_NAME"] = this.pAGE_NAME;
+        data["PAGE_ROUTE"] = this.pAGE_ROUTE;
+        data["PARENT_ID"] = this.pARENT_ID;
+        data["PARENT_NAME"] = this.pARENT_NAME;
+        return data;
+    }
+}
+
+export interface IPage_model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    pAGE_ID?: string | undefined;
+    pAGE_NAME?: string | undefined;
+    pAGE_ROUTE?: string | undefined;
+    pARENT_ID?: string | undefined;
+    pARENT_NAME?: string | undefined;
+}
+
+export class Permission_model implements IPermission_model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    pERMISSION_ID?: string | undefined;
+    pERMISSION_NAME?: string | undefined;
+    dESCRIPTION?: string | undefined;
+
+    constructor(data?: IPermission_model) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.pageNumber = _data["PageNumber"];
+            this.pageSize = _data["PageSize"];
+            this.sortColumn = _data["SortColumn"];
+            this.sortDirection = _data["SortDirection"];
+            this.pERMISSION_ID = _data["PERMISSION_ID"];
+            this.pERMISSION_NAME = _data["PERMISSION_NAME"];
+            this.dESCRIPTION = _data["DESCRIPTION"];
+        }
+    }
+
+    static fromJS(data: any): Permission_model {
+        data = typeof data === 'object' ? data : {};
+        let result = new Permission_model();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["PageNumber"] = this.pageNumber;
+        data["PageSize"] = this.pageSize;
+        data["SortColumn"] = this.sortColumn;
+        data["SortDirection"] = this.sortDirection;
+        data["PERMISSION_ID"] = this.pERMISSION_ID;
+        data["PERMISSION_NAME"] = this.pERMISSION_NAME;
+        data["DESCRIPTION"] = this.dESCRIPTION;
+        return data;
+    }
+}
+
+export interface IPermission_model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    pERMISSION_ID?: string | undefined;
+    pERMISSION_NAME?: string | undefined;
+    dESCRIPTION?: string | undefined;
 }
 
 export class ApiException extends Error {

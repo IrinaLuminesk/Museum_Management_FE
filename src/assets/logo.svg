@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0754cf" />
+    </linearGradient>
+
+    <linearGradient id="primary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f29c07" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+
+    <linearGradient id="tech-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06B6D4" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+
+    <linearGradient id="column-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Rounded-square background -->
+  <rect x="30" y="30" width="340" height="340" rx="76" fill="url(#bg-grad)" />
+
+  <!-- Subtle inner border -->
+  <rect x="31.5" y="31.5" width="337" height="337" rx="74.5" fill="none" stroke="#64748B" stroke-opacity="0.35"
+    stroke-width="3" />
+
+  <!-- Subtle technology ring -->
+  <circle cx="200" cy="200" r="125" fill="none" stroke="url(#tech-grad)" stroke-width="2" stroke-dasharray="5 9"
+    opacity="0.35" />
+
+  <!-- Museum architecture -->
+  <g transform="translate(0, 34)">
+
+    <!-- Golden roof -->
+    <path d="M125 125 L200 70 L275 125 Z" fill="url(#primary-grad)" />
+
+    <!-- Roof base -->
+    <rect x="125" y="131" width="150" height="10" rx="2" fill="#F8FAFC" />
+
+    <!-- Architectural outline -->
+    <path d="M140 147 H260 V238 H140 Z" fill="none" stroke="url(#tech-grad)" stroke-width="3" opacity="0.4" />
+
+    <!-- Central display arch -->
+    <path d="M175 238 V180 A25 25 0 0 1 225 180 V238" fill="none" stroke="url(#primary-grad)" stroke-width="5" />
+
+    <!-- Museum columns -->
+    <rect x="144" y="147" width="12" height="91" rx="2.5" fill="url(#column-grad)" />
+    <rect x="166" y="147" width="12" height="91" rx="2.5" fill="url(#column-grad)" />
+    <rect x="222" y="147" width="12" height="91" rx="2.5" fill="url(#column-grad)" />
+    <rect x="244" y="147" width="12" height="91" rx="2.5" fill="url(#column-grad)" />
+
+    <!-- Digital central node -->
+    <polygon points="200,173 210,185 200,197 190,185" fill="#F8FAFC" filter="url(#glow)" />
+
+    <!-- Connection lines -->
+    <path d="M200 197 V222" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="3 3" />
+
+    <circle cx="200" cy="222" r="4" fill="#06B6D4" />
+
+    <path d="M210 185 H230 M190 185 H170" stroke="#06B6D4" stroke-width="2" />
+
+    <circle cx="230" cy="185" r="3" fill="#06B6D4" />
+    <circle cx="170" cy="185" r="3" fill="#06B6D4" />
+
+    <!-- Foundation -->
+    <rect x="115" y="238" width="170" height="10" rx="2" fill="url(#column-grad)" />
+
+    <rect x="100" y="250" width="200" height="12" rx="3" fill="url(#primary-grad)" />
+
+  </g>
+</svg>

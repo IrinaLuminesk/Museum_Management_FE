@@ -25,7 +25,7 @@ function MuseumSearch() {
             const museumOptionData = await _AllcodeService.aLLCODE_SEARCH(new Allcode_model({cDNAME: "MUSEUM_STATUS", cDTYPE: "MUSEUM"}));
             setMuseumStatus([{
                     CD_VAL: "",
-                    CONTENT: "--All--",
+                    CONTENT: "-- Select an option --",
                 },
                 ...museumOptionData.result.data
             ]);
@@ -140,6 +140,7 @@ function MuseumSearch() {
     // Các cột trong table
     const columns: Column<IMuseum_model>[] = [
         {
+            id: "MUSEUM_ID",
             key: 'MUSEUM_ID',
             header: 'Museum Id',
             sortable: true,
@@ -156,6 +157,7 @@ function MuseumSearch() {
             ),
         },
         {
+            id: "MUSEUM_NAME",
             key: 'MUSEUM_NAME',
             header: 'Museum Name',
             sortable: true,
@@ -163,6 +165,7 @@ function MuseumSearch() {
             minWidth: 250,
         },
         {
+            id: "ADDRESS",
             key: 'ADDRESS',
             header: 'Museum Address',
             sortable: true,
@@ -170,26 +173,31 @@ function MuseumSearch() {
             minWidth: 250,
         },
         {
+            id: "CITY",
             key: 'CITY',
             header: 'City',
             sortable: true
         },
         {
+            id: "STATE",
             key: 'STATE',
             header: 'State',
             sortable: true
         },
         {
+            id: "POSTAL",
             key: 'POSTAL',
             header: 'Postal',
             sortable: true
         },
         {
+            id: "COUNTRY",
             key: 'COUNTRY',
             header: 'Country',
             sortable: true
         },
         {
+            id: "PHONE",
             key: 'PHONE',
             header: 'Phone',
             sortable: true,
@@ -197,6 +205,7 @@ function MuseumSearch() {
             minWidth: 150,
         },
         {
+            id: "URL",
             key: 'URL',
             header: 'Url',
             sortable: false,
@@ -207,6 +216,7 @@ function MuseumSearch() {
             ),
         },
         {
+            id: "CREATE_DT",
             key: 'CREATE_DT',
             header: 'Create Date',
             sortable: true,
@@ -217,6 +227,7 @@ function MuseumSearch() {
             ),
         },
         {
+            id: "CONTENT",
             key: 'CONTENT',
             header: 'Museum Status',
             sortable: true,

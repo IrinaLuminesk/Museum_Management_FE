@@ -28,11 +28,15 @@ import {
     Layers as LogoIcon,
 } from '@mui/icons-material';
 
+
 import { DashboardOutlined } from "@mui/icons-material";
 import MuseumOutlinedIcon from '@mui/icons-material/MuseumOutlined';
 import StorageOutlinedIcon from '@mui/icons-material/StorageOutlined';
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined';
 import CodeOutlinedIcon from '@mui/icons-material/CodeOutlined';
+import { LockPersonOutlined } from '@mui/icons-material';
+import { FindInPageOutlined } from '@mui/icons-material';
+import { HomeOutlined } from '@mui/icons-material';
 const drawerWidth = 260;
 
 // Styles for when the drawer is expanded
@@ -86,7 +90,7 @@ interface MenuEntry {
 const menuItems: MenuEntry[] = [
     {
         label: "Dashboard",
-        icon: <DashboardOutlined />,
+        icon: <HomeOutlined />,
         path: "/",
     },
     {
@@ -108,6 +112,16 @@ const menuItems: MenuEntry[] = [
                 label: "Allcode",
                 icon: <CodeOutlinedIcon />,
                 path: "/ConfigurationManagement/Allcode"
+            },
+            {
+                label: "Page",
+                icon: <FindInPageOutlined />,
+                path: "/ConfigurationManagement/Page"
+            },
+            {
+                label: "Permission",
+                icon: <LockPersonOutlined />,
+                path: "/ConfigurationManagement/Permission"
             },
         ]
     }
@@ -162,18 +176,39 @@ export default function Sidebar() {
                     justifyContent: open ? 'space-between' : 'center',
                     px: [1, 2],
                     minHeight: 64,
-                    flexShrink: 0
+                    flexShrink: 0,
+                    gap: 1,
                 }}
             >
                 {open && textVisible && (
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pl: 1, flexShrink: 0 }}>
-                        <LogoIcon color="primary" />
-                        <Typography variant="h6" noWrap component="div" sx={{ fontWeight: 700 }}>
-                            AppLogo
+                    <Box
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            pl: 1,
+                            flex: 1,
+                            minWidth: 0,
+                        }}
+                    >
+                        <Typography
+                            variant="h7"
+                            component="div"
+                            sx={{
+                                fontWeight: 500,
+                                whiteSpace: 'normal',
+                                overflowWrap: 'break-word',
+                                lineHeight: 1.3,
+                            }}
+                        >
+                            Museum Management Dashboard
                         </Typography>
                     </Box>
                 )}
-                <IconButton onClick={handleDrawerToggle}>
+
+                <IconButton
+                    onClick={handleDrawerToggle}
+                    sx={{ flexShrink: 0 }}
+                >
                     {open ? <ChevronLeftIcon /> : <ChevronRightIcon />}
                 </IconButton>
             </Box>

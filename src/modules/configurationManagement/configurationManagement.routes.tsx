@@ -39,6 +39,82 @@ const configurationManagementRoutes: RouteObject[] = [
             return { Component: AllcodeCreate };
         },
     },
+
+    //Page
+    {
+        path: "ConfigurationManagement/Page",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PageSearch } = await import(
+                "./Page/PageSearch"
+            );
+
+            return { Component: PageSearch };
+        },
+    },
+    {
+        path: "ConfigurationManagement/Page/Edit",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PageEdit } = await import(
+                "./Page/PageEdit"
+            );
+
+            return { Component: PageEdit };
+        },
+    },
+    {
+        path: "ConfigurationManagement/Allcode/Create",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PageCreate } = await import(
+                "./Page/PageEdit"
+            );
+
+            return { Component: PageCreate };
+        },
+    },
+
+    //Permission
+    {
+        path: "ConfigurationManagement/RolePermission",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PermissionSearch } = await import(
+                "./RolePermission/RolePermission"
+            );
+
+            return { Component: PermissionSearch };
+        },
+    },
+     {
+        path: "ConfigurationManagement/Permission/Edit",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PermissionEdit } = await import(
+                "./RolePermission/PermissionEdit"
+            );
+
+            return { Component: PermissionEdit };
+        },
+    },
+    {
+        path: "ConfigurationManagement/Allcode/Create",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: PermissionCreate } = await import(
+                "./RolePermission/PermissionEdit"
+            );
+
+            return { Component: PermissionCreate };
+        },
+    },
 ];
 
 export default configurationManagementRoutes;

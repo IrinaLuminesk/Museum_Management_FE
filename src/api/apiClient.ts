@@ -2,6 +2,8 @@
 import {
   AllcodeClient,
   MuseumClient,
+  PageClient,
+  PermissionClient,
 } from "./api-client";
 
 import { apiAxios } from "./AxiosTrack";
@@ -14,3 +16,9 @@ export const _AllcodeService =
 
 export const _MuseumService =
   new MuseumClient(API_BASE_URL, apiAxios);
+
+export const _PageService =
+  new PageClient(API_BASE_URL, apiAxios);
+
+export const _PermissionService =
+  new PermissionClient(API_BASE_URL, apiAxios);

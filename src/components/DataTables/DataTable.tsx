@@ -1,16 +1,8 @@
+// Dùng cho trường hợp sử dụng server side pagination
 import { useState, useEffect, useCallback } from 'react';
-import type { Column, ApiResponse, BaseQueryParams, SortDirection } from './types';
+import type { BaseQueryParams, SortDirection, DataTableProps } from './types';
 
-import { TableContainer, Table, TableHead, TableRow, TableCell, TableSortLabel, TableBody, Typography, Alert, TablePagination, Tooltip } from '@mui/material';
-// 1. Add externalFilters to the Props interface
-export interface DataTableProps<T, TParams extends BaseQueryParams> {
-    columns: Column<T>[];
-    fetchData: (params: TParams) => Promise<ApiResponse<T>>;
-    initialPageSize?: number;
-    initialSortColumn?: string;
-    initialSortDirection?: SortDirection;
-    externalFilters?: Record<string, any>; // <-- Added this property
-}
+import { TableContainer, Table, TableHead, TableRow, TableCell, TableSortLabel, TableBody, Typography, Alert, TablePagination, Checkbox } from '@mui/material';
 
 
 export function DataTable<T extends Record<string, any>, TParams extends BaseQueryParams>({
@@ -20,7 +12,11 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
     initialSortColumn = columns[0]?.key || '',
     initialSortDirection = 'asc',
     externalFilters = {}, // Default to empty object
+    getRowId,
+    selected,
+    setSelected,
 }: DataTableProps<T, TParams>) {
+
     const [data, setData] = useState<T[]>([]);
     const [totalRows, setTotalRows] = useState<number>(0);
     const [loading, setLoading] = useState<boolean>(false);
@@ -85,12 +81,78 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
         setPageNumber(1);
     };
 
+
+    // const [selected, setSelected] = useState<T[]>([]); //Dành cho checkbox (đã đổi qua cho parent)
+
+    const handleSelectRow = (row: T) => {
+        if (!getRowId && !selected && !setSelected)
+            return;
+        const rowId = getRowId(row);
+
+        setSelected(prev => {
+            const alreadySelected = prev.some(
+                item => getRowId(item) === rowId
+            );
+
+            if (alreadySelected) {
+                return prev.filter(
+                    item => getRowId(item) !== rowId
+                );
+            }
+
+            return [...prev, row];
+        });
+    };
+
+    const allSelected =
+        !!getRowId &&
+        data.length > 0 &&
+        data.every(row =>
+            selected.some(
+                item => getRowId(item) === getRowId(row)
+            )
+        );
+
+    const someSelected =
+        !!getRowId &&
+        data.some(row =>
+            selected.some(
+                item => getRowId(item) === getRowId(row)
+            )
+        ) && !allSelected;
+
+    const handleSelectAll = (
+        event: React.ChangeEvent<HTMLInputElement>
+    ) => {
+        if (!getRowId || !selected || !setSelected)
+            return;
+        if (event.target.checked) {
+            setSelected(prev => [
+                ...prev.filter(
+                    item => !data.some(
+                        row => getRowId(row) === getRowId(item)
+                    )
+                ),
+                ...data
+            ]);
+        } else {
+            setSelected(prev =>
+                prev.filter(
+                    item => !data.some(
+                        row => getRowId(row) === getRowId(item)
+                    )
+                )
+            );
+        }
+    };
+
+
     return (
         <>
             <TableContainer sx={{
-                maxHeight: 440, 
+                maxHeight: 440,
                 overflowY: "auto",
-                overflowX: 'auto', 
+                overflowX: 'auto',
                 boxShadow: 2,
                 borderRadius: 0,
                 border: '1px solid rgba(0, 0, 0, 1)'
@@ -98,33 +160,60 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                 <Table stickyHeader aria-label="enhanced data table">
                     <TableHead>
                         <TableRow>
-                            {columns.map((col, colIndex) => (
-                                <TableCell
-                                    key={col.key}
-                                    sortDirection={sortColumn === col.key ? sortDirection : false}
-                                    sx={{
-                                        backgroundColor: 'blueAccent.500',
-                                        fontWeight: 'bold',
-                                        // Add a right border to all columns except the last one
-                                        borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
-                                        borderBottom: '1px solid rgba(0, 0, 0, 1)',
-                                        width: col.width,       
-                                        minWidth: col.minWidth, 
-                                    }}
-                                >
-                                    {col.sortable ? (
-                                        <TableSortLabel
-                                            active={sortColumn === col.key}
-                                            direction={sortColumn === col.key ? sortDirection : 'asc'}
-                                            onClick={() => handleSort(col.key, col.sortable)}
+                            {columns.map((col, colIndex) => {
+                                if (!col.checkbox) {
+                                    return (
+                                        <TableCell
+                                            key={col.id}
+                                            sortDirection={sortColumn === col.key ? sortDirection : false}
+                                            sx={{
+                                                backgroundColor: 'blueAccent.500',
+                                                fontWeight: 'bold',
+                                                // Add a right border to all columns except the last one
+                                                borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
+                                                borderBottom: '1px solid rgba(0, 0, 0, 1)',
+                                                width: col.width,
+                                                minWidth: col.minWidth,
+                                            }}
                                         >
-                                            {col.header}
-                                        </TableSortLabel>
-                                    ) : (
-                                        col.header
-                                    )}
-                                </TableCell>
-                            ))}
+                                            {col.sortable ? (
+                                                <TableSortLabel
+                                                    active={sortColumn === col.key}
+                                                    direction={sortColumn === col.key ? sortDirection : 'asc'}
+                                                    onClick={() => handleSort(col.key, col.sortable)}
+                                                >
+                                                    {col.header}
+                                                </TableSortLabel>
+                                            ) : (
+                                                col.header
+                                            )}
+                                        </TableCell>
+                                    )
+                                }
+                                else {
+                                    return (
+                                        <TableCell
+                                            key={col.id}
+                                            // sortDirection={sortColumn === col.key ? sortDirection : false}
+                                            sx={{
+                                                backgroundColor: 'blueAccent.500',
+                                                fontWeight: 'bold',
+                                                // Add a right border to all columns except the last one
+                                                borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
+                                                borderBottom: '1px solid rgba(0, 0, 0, 1)',
+                                                width: col.width,
+                                                minWidth: col.minWidth,
+                                            }}
+                                        >
+                                            <Checkbox
+                                                checked={allSelected}
+                                                indeterminate={someSelected}
+                                                onChange={handleSelectAll}
+                                            />
+                                        </TableCell>
+                                    )
+                                }
+                            })}
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -166,18 +255,43 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                                     key={rowIndex}
                                     sx={{ '&:last-child td, &:last-child th': { borderBottom: 0 } }}
                                 >
-                                    {columns.map((col, colIndex) => (
-                                        <TableCell key={col.key}
-                                            sx={{
-                                                borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
-                                                borderBottom: '1px solid rgba(0, 0, 0, 1)',
-                                                width: col.width,       
-                                                minWidth: col.minWidth, 
-                                            }}
-                                        >
-                                            {col.render ? col.render(row) : row[col.key]}
-                                        </TableCell>
-                                    ))}
+                                    {columns.map((col, colIndex) => {
+                                        if (!col.checkbox) {
+                                            return (
+                                                (
+                                                    <TableCell key={col.id}
+                                                        sx={{
+                                                            borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
+                                                            borderBottom: '1px solid rgba(0, 0, 0, 1)',
+                                                            width: col.width,
+                                                            minWidth: col.minWidth,
+                                                        }}
+                                                    >
+                                                        {col.render ? col.render(row) : row[col.key]}
+                                                    </TableCell>
+                                                )
+                                            )
+                                        }
+                                        else {
+                                            return (
+                                                <TableCell key={col.id}
+                                                    sx={{
+                                                        borderRight: colIndex < columns.length - 1 ? '1px solid rgba(0, 0, 0, 1)' : 'none',
+                                                        borderBottom: '1px solid rgba(0, 0, 0, 1)',
+                                                        width: col.width,
+                                                        minWidth: col.minWidth,
+                                                    }}
+                                                >
+                                                    <Checkbox
+                                                        checked={selected.some(
+                                                            item => getRowId(item) === getRowId(row)
+                                                        )}
+                                                        onChange={() => handleSelectRow(row)}
+                                                    />
+                                                </TableCell>
+                                            )
+                                        }
+                                    })}
                                 </TableRow>
                             ))
                         )}
