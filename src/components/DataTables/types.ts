@@ -40,6 +40,7 @@ export interface DataTableProps<T, TParams extends BaseQueryParams> {
   initialSortColumn?: string;
   initialSortDirection?: SortDirection;
   externalFilters?: Record<string, any>;
+  autoFetch?: boolean;
 
   getRowId?: (row: T) => string | number; //Dùng để lấy id cho check box trong trường hợp có sử dụng checkbox
 

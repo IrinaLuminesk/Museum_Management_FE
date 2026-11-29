@@ -41,16 +41,29 @@ const configurationManagementRoutes: RouteObject[] = [
     },
 
     //Page
+
+    // {
+    //     path: "ConfigurationManagement/Page",
+    //     errorElement: <LoadingError />,
+    //     HydrateFallback: Loading,
+    //     lazy: async () => {
+    //         const { default: PageSearch } = await import(
+    //             "./Page/PageSearch"
+    //         );
+
+    //         return { Component: PageSearch };
+    //     },
+    // },
     {
-        path: "ConfigurationManagement/Page",
+        path: "ConfigurationManagement/PagePermission",
         errorElement: <LoadingError />,
         HydrateFallback: Loading,
         lazy: async () => {
-            const { default: PageSearch } = await import(
-                "./Page/PageSearch"
+            const { default: PagePermissionSearch } = await import(
+                "./Page/PagePermission"
             );
 
-            return { Component: PageSearch };
+            return { Component: PagePermissionSearch };
         },
     },
     {
@@ -66,7 +79,7 @@ const configurationManagementRoutes: RouteObject[] = [
         },
     },
     {
-        path: "ConfigurationManagement/Allcode/Create",
+        path: "ConfigurationManagement/Page/Create",
         errorElement: <LoadingError />,
         HydrateFallback: Loading,
         lazy: async () => {
@@ -78,7 +91,7 @@ const configurationManagementRoutes: RouteObject[] = [
         },
     },
 
-    //Permission
+    //Role and Permission
     {
         path: "ConfigurationManagement/RolePermission",
         errorElement: <LoadingError />,
@@ -91,7 +104,7 @@ const configurationManagementRoutes: RouteObject[] = [
             return { Component: PermissionSearch };
         },
     },
-     {
+    {
         path: "ConfigurationManagement/Permission/Edit",
         errorElement: <LoadingError />,
         HydrateFallback: Loading,
@@ -104,7 +117,7 @@ const configurationManagementRoutes: RouteObject[] = [
         },
     },
     {
-        path: "ConfigurationManagement/Allcode/Create",
+        path: "ConfigurationManagement/Permission/Create",
         errorElement: <LoadingError />,
         HydrateFallback: Loading,
         lazy: async () => {
@@ -113,6 +126,31 @@ const configurationManagementRoutes: RouteObject[] = [
             );
 
             return { Component: PermissionCreate };
+        },
+    },
+    // Role
+    {
+        path: "ConfigurationManagement/Role/Edit",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: RoleEdit } = await import(
+                "./RolePermission/RoleEdit"
+            );
+
+            return { Component: RoleEdit };
+        },
+    },
+    {
+        path: "ConfigurationManagement/Role/Create",
+        errorElement: <LoadingError />,
+        HydrateFallback: Loading,
+        lazy: async () => {
+            const { default: RoleCreate } = await import(
+                "./RolePermission/RoleEdit"
+            );
+
+            return { Component: RoleCreate };
         },
     },
 ];

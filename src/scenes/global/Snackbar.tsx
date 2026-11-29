@@ -21,13 +21,13 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
         title: '',
         message: '',
         severity: 'info',
-        autoHideDuration: 4000,
+        autoHideDuration: 2000,
     });
 
     const showNotification = (options: NotificationOptions) => {
         setNotification({
             severity: 'info',
-            autoHideDuration: 4000,
+            autoHideDuration: 2000,
             ...options,
         });
         setOpen(true);

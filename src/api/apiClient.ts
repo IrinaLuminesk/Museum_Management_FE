@@ -4,6 +4,7 @@ import {
   MuseumClient,
   PageClient,
   PermissionClient,
+  RoleClient,
 } from "./api-client";
 
 import { apiAxios } from "./AxiosTrack";
@@ -22,3 +23,6 @@ export const _PageService =
 
 export const _PermissionService =
   new PermissionClient(API_BASE_URL, apiAxios);
+
+export const _RoleService =
+  new RoleClient(API_BASE_URL, apiAxios);

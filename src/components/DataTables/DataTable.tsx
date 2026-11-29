@@ -13,6 +13,7 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
     initialSortDirection = 'asc',
     externalFilters = {}, // Default to empty object
     getRowId,
+    autoFetch=true,
     selected,
     setSelected,
 }: DataTableProps<T, TParams>) {
@@ -56,8 +57,10 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
     }, [fetchData, pageNumber, pageSize, sortColumn, sortDirection, externalFilters]);
 
     useEffect(() => {
-        loadData();
-    }, [loadData]);
+        if(autoFetch==true){
+            loadData();
+        }
+    }, [autoFetch, loadData]);
 
     const handleSort = (columnKey: string, sortable?: boolean) => {
         if (!sortable) return;

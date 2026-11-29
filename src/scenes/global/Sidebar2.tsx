@@ -114,14 +114,14 @@ const menuItems: MenuEntry[] = [
                 path: "/ConfigurationManagement/Allcode"
             },
             {
-                label: "Page",
+                label: "Page and Permission",
                 icon: <FindInPageOutlined />,
-                path: "/ConfigurationManagement/Page"
+                path: "/ConfigurationManagement/PagePermission"
             },
             {
-                label: "Permission",
+                label: "Role and Permission",
                 icon: <LockPersonOutlined />,
-                path: "/ConfigurationManagement/Permission"
+                path: "/ConfigurationManagement/RolePermission"
             },
         ]
     }
