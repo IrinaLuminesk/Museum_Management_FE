@@ -1,16 +1,14 @@
 import { Box, Button, Card, CardContent, CardHeader, Grid, Link, TextField } from "@mui/material";
-import { useNavigate } from "react-router-dom";
-import { Permission_model, type IPermission_model } from "../../../api/api-client";
+import { Permission_Model, type IPermission_Model } from "../../../api/api-client";
 import { useCallback, useState } from "react";
 import { _PermissionService } from "../../../api/apiClient";
 import { DataTable } from "../../../components/DataTables/DataTable";
 import type { Column } from "../../../components/DataTables/types";
 
 export default function PermissionSearch() {
-    const navigate = useNavigate()
 
     // Khởi tạo tham số search
-    const [searchParams, setSearchParams] = useState<IPermission_model>({
+    const [searchParams, setSearchParams] = useState<IPermission_Model>({
         pERMISSION_ID: null,
         pERMISSION_NAME: "",
         dESCRIPTION: "",
@@ -19,10 +17,10 @@ export default function PermissionSearch() {
     });
 
     // Dùng để gọi api, sẽ chỉ gọi api khi appliedSearch thay đổi (Lưu ý: museumSearch chỉ lưu state của search trên UI, chưa gọi api)
-    const [appliedSearch, setAppliedSearch] = useState<IPermission_model>({});
+    const [appliedSearch, setAppliedSearch] = useState<IPermission_Model>({});
 
-    const handleFetchPermissionData = useCallback(async (params: IPermission_model) => {
-        const searchModel = new Permission_model({
+    const handleFetchPermissionData = useCallback(async (params: IPermission_Model) => {
+        const searchModel = new Permission_Model({
             pageNumber: params.pageNumber,
             pageSize: params.pageSize,
             sortColumn: params.sortColumn,
@@ -45,7 +43,7 @@ export default function PermissionSearch() {
     }
 
     function handleClear() {
-        const emptyState: IPermission_model = {
+        const emptyState: IPermission_Model = {
             pERMISSION_ID: null,
             pERMISSION_NAME: "",
             dESCRIPTION: "",
@@ -56,7 +54,7 @@ export default function PermissionSearch() {
     };
 
     // Các cột trong table
-    const columns: Column<IPermission_model>[] = [
+    const columns: Column<IPermission_Model>[] = [
         {
             id: 'PERMISSION_ID',
             key: 'PERMISSION_ID',
@@ -212,7 +210,7 @@ export default function PermissionSearch() {
             <Card elevation={2}>
                 <CardContent>
                     <Box>
-                        <DataTable<IPermission_model, IPermission_model>
+                        <DataTable<IPermission_Model, IPermission_Model>
                             columns={columns}
                             fetchData={handleFetchPermissionData}
                             externalFilters={appliedSearch}

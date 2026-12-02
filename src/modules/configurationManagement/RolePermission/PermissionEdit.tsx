@@ -1,7 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { _PermissionService } from "../../../api/apiClient"
 import { useEffect, useState } from "react";
-import { Permission_model, type IPermission_model } from "../../../api/api-client";
+import { Permission_Model, type IPermission_Model } from "../../../api/api-client";
 import { useNotification } from "../../../scenes/global/Snackbar";
 import LoadingError from "../../../scenes/global/LoadingError";
 import { Box, Button, Card, CardContent, CardHeader, Grid, TextField } from "@mui/material";
@@ -22,7 +22,7 @@ export default function PermissionEdit() {
 
     const isEdit = PermissionId !== null && PermissionId !== ""; //Kiểm tra xem có mã Permission hay không
     const [notFound, setNotFound] = useState(false);
-    const [permission, setPermission] = useState<IPermission_model>(); //Chỉ dùng cho Edit
+    const [permission, setPermission] = useState<IPermission_Model>(); //Chỉ dùng cho Edit
     const [submitted, setSubmitted] = useState(true); //Chỉ cho save khi các field không lỗi
 
 
@@ -51,7 +51,7 @@ export default function PermissionEdit() {
                     });
                     setNotFound(true);
                 } else {
-                    setPermission(data.result as IPermission_model);
+                    setPermission(data.result as IPermission_Model);
                 }
             } catch {
                 if (!cancelled) {
@@ -99,7 +99,7 @@ export default function PermissionEdit() {
             return;
         }
         setSubmitted(true);
-        const createResult = await _PermissionService.pERMISSION_CREATE(new Permission_model(permission))
+        const createResult = await _PermissionService.pERMISSION_CREATE(new Permission_Model(permission))
         showNotification({
             title: createResult.responseCode != 200 ? "Save fail" : "Save success",
             message: createResult.responseMessage,

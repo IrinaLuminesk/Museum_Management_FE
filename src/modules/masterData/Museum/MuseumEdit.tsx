@@ -1,6 +1,6 @@
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { Allcode_model, Museum_model, type IAllcode_model, type IMuseum_model } from "../../../api/api-client";
+import { Allcode_Model, Museum_Model, type IAllcode_Model, type IMuseum_Model } from "../../../api/api-client";
 import { _AllcodeService, _MuseumService } from "../../../api/apiClient";
 import LoadingError from "../../../scenes/global/LoadingError";
 import { Autocomplete, Box, Button, Card, CardContent, CardHeader, Grid, TextField } from "@mui/material";
@@ -21,14 +21,14 @@ function MuseumEdit() {
 
     const isEdit = museumId !== null && museumId !== ""; //Kiểm tra xem có mã museum hay không
     const [notFound, setNotFound] = useState(false);
-    const [museum, setMuseum] = useState<IMuseum_model>(); //Chỉ dùng cho Edit
-    const [museumStatus, setMuseumStatus] = useState<IAllcode_model[]>([]) //Trạng thái bảo tàng
+    const [museum, setMuseum] = useState<IMuseum_Model>(); //Chỉ dùng cho Edit
+    const [museumStatus, setMuseumStatus] = useState<IAllcode_Model[]>([]) //Trạng thái bảo tàng
     const [submitted, setSubmitted] = useState(true); //Chỉ cho save khi các field không lỗi
 
 
     useEffect(() => {
         const fecthMuseumOption = async () => {
-            const museumOptionData = await _AllcodeService.aLLCODE_SEARCH(new Allcode_model({ cDNAME: "MUSEUM_STATUS", cDTYPE: "MUSEUM" }));
+            const museumOptionData = await _AllcodeService.aLLCODE_SEARCH(new Allcode_Model({ cDNAME: "MUSEUM_STATUS", cDTYPE: "MUSEUM" }));
             setMuseumStatus(museumOptionData.result.data);
 
         };
@@ -56,7 +56,7 @@ function MuseumEdit() {
                     });
                     setNotFound(true);
                 } else {
-                    setMuseum(data.result as IMuseum_model);
+                    setMuseum(data.result as IMuseum_Model);
                     fecthMuseumOption();
                 }
             } catch {

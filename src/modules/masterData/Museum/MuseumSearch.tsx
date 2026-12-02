@@ -4,8 +4,8 @@ import { DatePicker } from '@mui/x-date-pickers/DatePicker';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs from 'dayjs';
-import { type IMuseum_model, type IAllcode_model, Allcode_model, Export_model, MuseumExport_model } from '../../../api/api-client';
-import { Museum_model } from '../../../api/api-client';
+import { type IMuseum_Model, type IAllcode_Model, Allcode_Model, Export_Model, MuseumExport_Model } from '../../../api/api-client';
+import { Museum_Model } from '../../../api/api-client';
 import { _AllcodeService, _MuseumService } from '../../../api/apiClient';
 // Dùng để tạo table
 import { DataTable } from '../../../components/DataTables/DataTable';
@@ -16,13 +16,13 @@ import { formatDateTime, DownloadFile } from '../../../utils/utils';
 function MuseumSearch() {
     const navigate = useNavigate()
 
-    const [museumStatus, setMuseumStatus] = useState<IAllcode_model[]>([
+    const [museumStatus, setMuseumStatus] = useState<IAllcode_Model[]>([
         // {cD_VAL: null, cONTENT: "--All--"}
     ])
 
     useEffect(()=> {
         const fecthMuseumOption = async () => {
-            const museumOptionData = await _AllcodeService.aLLCODE_SEARCH(new Allcode_model({cDNAME: "MUSEUM_STATUS", cDTYPE: "MUSEUM"}));
+            const museumOptionData = await _AllcodeService.aLLCODE_SEARCH(new Allcode_Model({cDNAME: "MUSEUM_STATUS", cDTYPE: "MUSEUM"}));
             setMuseumStatus([{
                     CD_VAL: "",
                     CONTENT: "-- Select an option --",
@@ -36,7 +36,7 @@ function MuseumSearch() {
 
 
     // Khởi tạo tham số search
-    const [searchParams, setSearchParams] = useState<IMuseum_model>({
+    const [searchParams, setSearchParams] = useState<IMuseum_Model>({
         mUSEUM_ID: "",
         mUSEUM_NAME: "",
         aDDRESS: "",
@@ -52,10 +52,10 @@ function MuseumSearch() {
     });
 
     // Dùng để gọi api, sẽ chỉ gọi api khi appliedSearch thay đổi (Lưu ý: museumSearch chỉ lưu state của search trên UI, chưa gọi api)
-    const [appliedSearch, setAppliedSearch] = useState<IMuseum_model>({});
+    const [appliedSearch, setAppliedSearch] = useState<IMuseum_Model>({});
 
-    const handleFetchMuseumsData = useCallback(async (params: IMuseum_model) => {
-        const searchModel = new Museum_model({
+    const handleFetchMuseumsData = useCallback(async (params: IMuseum_Model) => {
+        const searchModel = new Museum_Model({
             pageNumber: params.pageNumber,
             pageSize: params.pageSize,
             sortColumn: params.sortColumn,
@@ -87,7 +87,7 @@ function MuseumSearch() {
 
     // Xóa các search
     const handleClear = () => {
-        const emptyState: IMuseum_model = {
+        const emptyState: IMuseum_Model = {
             mUSEUM_ID: '',
             mUSEUM_NAME: '',
             aDDRESS: '',
@@ -113,7 +113,7 @@ function MuseumSearch() {
             [[], []]
         );
         const reportName = "MUSEUM_REPORT.xlsx";
-        const searchParam = new Museum_model({
+        const searchParam = new Museum_Model({
             mUSEUM_ID: appliedSearch.mUSEUM_ID,
             mUSEUM_NAME: appliedSearch.mUSEUM_NAME,
             aDDRESS: appliedSearch.aDDRESS,
@@ -125,12 +125,12 @@ function MuseumSearch() {
             sTATUS: appliedSearch.sTATUS,
             export: true
         });
-        const exportParams = new Export_model({
+        const exportParams = new Export_Model({
             headers: headers,
             columnId: column_id,
             reportName: reportName
         });
-        const result = await _MuseumService.mUSEUM_EXPORT(new MuseumExport_model({
+        const result = await _MuseumService.mUSEUM_EXPORT(new MuseumExport_Model({
             searchParams: searchParam,
             exportParams: exportParams
         }));
@@ -138,7 +138,7 @@ function MuseumSearch() {
     }
 
     // Các cột trong table
-    const columns: Column<IMuseum_model>[] = [
+    const columns: Column<IMuseum_Model>[] = [
         {
             id: "MUSEUM_ID",
             key: 'MUSEUM_ID',
@@ -497,7 +497,7 @@ function MuseumSearch() {
                 <Card elevation={2}>
                     <CardContent>
                         <Box>
-                            <DataTable<IMuseum_model, IMuseum_model>
+                            <DataTable<IMuseum_Model, IMuseum_Model>
                                 columns={columns}
                                 fetchData={handleFetchMuseumsData}
                                 externalFilters={appliedSearch}

@@ -27,7 +27,7 @@ export class AllcodeClient {
      * @param body (optional) 
      * @return OK
      */
-    aLLCODE_SEARCH(body: Allcode_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    aLLCODE_SEARCH(body: Allcode_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_SEARCH";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -83,7 +83,7 @@ export class AllcodeClient {
      * @param body (optional) 
      * @return OK
      */
-    aLLCODE_CREATE(body: Allcode_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    aLLCODE_CREATE(body: Allcode_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_CREATE";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -139,7 +139,7 @@ export class AllcodeClient {
      * @param body (optional) 
      * @return OK
      */
-    aLLCODE_EDIT(body: Allcode_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    aLLCODE_EDIT(body: Allcode_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Allcode/ALLCODE_EDIT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -321,7 +321,7 @@ export class MuseumClient {
      * @param body (optional) 
      * @return OK
      */
-    mUSEUM_SEARCH(body: Museum_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    mUSEUM_SEARCH(body: Museum_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/MasterData/Museum/MUSEUM_SEARCH";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -377,7 +377,7 @@ export class MuseumClient {
      * @param body (optional) 
      * @return OK
      */
-    mUSEUM_CREATE(body: Museum_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    mUSEUM_CREATE(body: Museum_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/MasterData/Museum/MUSEUM_CREATE";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -433,7 +433,7 @@ export class MuseumClient {
      * @param body (optional) 
      * @return OK
      */
-    mUSEUM_EDIT(body: Museum_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    mUSEUM_EDIT(body: Museum_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/MasterData/Museum/MUSEUM_EDIT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -601,7 +601,7 @@ export class MuseumClient {
      * @param body (optional) 
      * @return OK
      */
-    mUSEUM_EXPORT(body: MuseumExport_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    mUSEUM_EXPORT(body: MuseumExport_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/MasterData/Museum/MUSEUM_EXPORT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -671,7 +671,7 @@ export class PageClient {
      * @param body (optional) 
      * @return OK
      */
-    pAGE_SEARCH(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pAGE_SEARCH(body: Page_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_SEARCH";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -727,7 +727,7 @@ export class PageClient {
      * @param body (optional) 
      * @return OK
      */
-    pAGE_CREATE(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pAGE_CREATE(body: Page_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_CREATE";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -783,7 +783,7 @@ export class PageClient {
      * @param body (optional) 
      * @return OK
      */
-    pAGE_EDIT(body: Page_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pAGE_EDIT(body: Page_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Page/PAGE_EDIT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -948,6 +948,76 @@ export class PageClient {
     }
 }
 
+export class PageRolePermissionClient {
+    protected instance: AxiosInstance;
+    protected baseUrl: string;
+    protected jsonParseReviver: ((key: string, value: any) => any) | undefined = undefined;
+
+    constructor(baseUrl?: string, instance?: AxiosInstance) {
+
+        this.instance = instance || axios.create();
+
+        this.baseUrl = baseUrl ?? "";
+
+    }
+
+    /**
+     * @param body (optional) 
+     * @return OK
+     */
+    pAGE_ROLE_PERMISSION_SEARCH(body: Page_Role_Permission_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+        let url_ = this.baseUrl + "/api/ConfigurationManagement/PageRolePermission/PAGE_ROLE_PERMISSION_SEARCH";
+        url_ = url_.replace(/[?&]$/, "");
+
+        const content_ = JSON.stringify(body);
+
+        let options_: AxiosRequestConfig = {
+            data: content_,
+            method: "POST",
+            url: url_,
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            cancelToken
+        };
+
+        return this.instance.request(options_).catch((_error: any) => {
+            if (isAxiosError(_error) && _error.response) {
+                return _error.response;
+            } else {
+                throw _error;
+            }
+        }).then((_response: AxiosResponse) => {
+            return this.processPAGE_ROLE_PERMISSION_SEARCH(_response);
+        });
+    }
+
+    protected processPAGE_ROLE_PERMISSION_SEARCH(response: AxiosResponse): Promise<APIResponse_Model> {
+        const status = response.status;
+        let _headers: any = {};
+        if (response.headers && typeof response.headers === "object") {
+            for (const k in response.headers) {
+                if (response.headers.hasOwnProperty(k)) {
+                    _headers[k] = response.headers[k];
+                }
+            }
+        }
+        if (status === 200) {
+            const _responseText = response.data;
+            let result200: any = null;
+            let resultData200  = _responseText;
+            result200 = APIResponse_Model.fromJS(resultData200);
+            return Promise.resolve<APIResponse_Model>(result200);
+
+        } else if (status !== 200 && status !== 204) {
+            const _responseText = response.data;
+            return throwException("An unexpected server error occurred.", status, _responseText, _headers);
+        }
+        return Promise.resolve<APIResponse_Model>(null as any);
+    }
+}
+
 export class PermissionClient {
     protected instance: AxiosInstance;
     protected baseUrl: string;
@@ -965,7 +1035,7 @@ export class PermissionClient {
      * @param body (optional) 
      * @return OK
      */
-    pERMISSION_SEARCH(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pERMISSION_SEARCH(body: Permission_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/PERMISSION_SEARCH";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1021,7 +1091,7 @@ export class PermissionClient {
      * @param body (optional) 
      * @return OK
      */
-    pERMISSION_CREATE(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pERMISSION_CREATE(body: Permission_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/PERMISSION_CREATE";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1077,7 +1147,7 @@ export class PermissionClient {
      * @param body (optional) 
      * @return OK
      */
-    pERMISSION_EDIT(body: Permission_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    pERMISSION_EDIT(body: Permission_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Permission/PERMISSION_EDIT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1259,7 +1329,7 @@ export class RoleClient {
      * @param body (optional) 
      * @return OK
      */
-    rOLE_SEARCH(body: Role_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    rOLE_SEARCH(body: Role_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Role/ROLE_SEARCH";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1315,7 +1385,7 @@ export class RoleClient {
      * @param body (optional) 
      * @return OK
      */
-    rOLE_CREATE(body: Role_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    rOLE_CREATE(body: Role_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Role/ROLE_CREATE";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1371,7 +1441,7 @@ export class RoleClient {
      * @param body (optional) 
      * @return OK
      */
-    rOLE_EDIT(body: Role_model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
+    rOLE_EDIT(body: Role_Model | undefined, cancelToken?: CancelToken): Promise<APIResponse_Model> {
         let url_ = this.baseUrl + "/api/ConfigurationManagement/Role/ROLE_EDIT";
         url_ = url_.replace(/[?&]$/, "");
 
@@ -1580,7 +1650,7 @@ export interface IAPIResponse_Model {
     result?: any | undefined;
 }
 
-export class Allcode_model implements IAllcode_model {
+export class Allcode_Model implements IAllcode_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -1592,7 +1662,7 @@ export class Allcode_model implements IAllcode_model {
     cD_VAL?: string | undefined;
     cONTENT?: string | undefined;
 
-    constructor(data?: IAllcode_model) {
+    constructor(data?: IAllcode_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -1616,9 +1686,9 @@ export class Allcode_model implements IAllcode_model {
         }
     }
 
-    static fromJS(data: any): Allcode_model {
+    static fromJS(data: any): Allcode_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new Allcode_model();
+        let result = new Allcode_Model();
         result.init(data);
         return result;
     }
@@ -1639,7 +1709,7 @@ export class Allcode_model implements IAllcode_model {
     }
 }
 
-export interface IAllcode_model {
+export interface IAllcode_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -1712,11 +1782,11 @@ export interface IExport_model {
     reportName?: string | undefined;
 }
 
-export class MuseumExport_model implements IMuseumExport_model {
-    searchParams?: Museum_model;
+export class MuseumExport_Model implements IMuseumExport_Model {
+    searchParams?: Museum_Model;
     exportParams?: Export_model;
 
-    constructor(data?: IMuseumExport_model) {
+    constructor(data?: IMuseumExport_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -1727,14 +1797,14 @@ export class MuseumExport_model implements IMuseumExport_model {
 
     init(_data?: any) {
         if (_data) {
-            this.searchParams = _data["searchParams"] ? Museum_model.fromJS(_data["searchParams"]) : undefined as any;
+            this.searchParams = _data["searchParams"] ? Museum_Model.fromJS(_data["searchParams"]) : undefined as any;
             this.exportParams = _data["exportParams"] ? Export_model.fromJS(_data["exportParams"]) : undefined as any;
         }
     }
 
-    static fromJS(data: any): MuseumExport_model {
+    static fromJS(data: any): MuseumExport_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new MuseumExport_model();
+        let result = new MuseumExport_Model();
         result.init(data);
         return result;
     }
@@ -1747,12 +1817,12 @@ export class MuseumExport_model implements IMuseumExport_model {
     }
 }
 
-export interface IMuseumExport_model {
-    searchParams?: Museum_model;
+export interface IMuseumExport_Model {
+    searchParams?: Museum_Model;
     exportParams?: Export_model;
 }
 
-export class Museum_model implements IMuseum_model {
+export class Museum_Model implements IMuseum_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -1773,7 +1843,7 @@ export class Museum_model implements IMuseum_model {
     cREATE_DT_FROMDATE?: Date | undefined;
     cREATE_DT_TODATE?: Date | undefined;
 
-    constructor(data?: IMuseum_model) {
+    constructor(data?: IMuseum_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -1806,9 +1876,9 @@ export class Museum_model implements IMuseum_model {
         }
     }
 
-    static fromJS(data: any): Museum_model {
+    static fromJS(data: any): Museum_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new Museum_model();
+        let result = new Museum_Model();
         result.init(data);
         return result;
     }
@@ -1838,7 +1908,7 @@ export class Museum_model implements IMuseum_model {
     }
 }
 
-export interface IMuseum_model {
+export interface IMuseum_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -1858,6 +1928,94 @@ export interface IMuseum_model {
     cREATE_DT?: Date | undefined;
     cREATE_DT_FROMDATE?: Date | undefined;
     cREATE_DT_TODATE?: Date | undefined;
+}
+
+export class Page_Model implements IPage_Model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    export?: boolean | undefined;
+    pAGE_ID?: string | undefined;
+    pAGE_NAME?: string | undefined;
+    pAGE_ROUTE?: string | undefined;
+    pARENT_ID?: string | undefined;
+    pARENT_NAME?: string | undefined;
+    pERMISSION_LIST?: Page_Permission_model[] | undefined;
+    pERMISSIONS?: string | undefined;
+
+    constructor(data?: IPage_Model) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.pageNumber = _data["PageNumber"];
+            this.pageSize = _data["PageSize"];
+            this.sortColumn = _data["SortColumn"];
+            this.sortDirection = _data["SortDirection"];
+            this.export = _data["Export"];
+            this.pAGE_ID = _data["PAGE_ID"];
+            this.pAGE_NAME = _data["PAGE_NAME"];
+            this.pAGE_ROUTE = _data["PAGE_ROUTE"];
+            this.pARENT_ID = _data["PARENT_ID"];
+            this.pARENT_NAME = _data["PARENT_NAME"];
+            if (Array.isArray(_data["PERMISSION_LIST"])) {
+                this.pERMISSION_LIST = [] as any;
+                for (let item of _data["PERMISSION_LIST"])
+                    this.pERMISSION_LIST!.push(Page_Permission_model.fromJS(item));
+            }
+            this.pERMISSIONS = _data["PERMISSIONS"];
+        }
+    }
+
+    static fromJS(data: any): Page_Model {
+        data = typeof data === 'object' ? data : {};
+        let result = new Page_Model();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["PageNumber"] = this.pageNumber;
+        data["PageSize"] = this.pageSize;
+        data["SortColumn"] = this.sortColumn;
+        data["SortDirection"] = this.sortDirection;
+        data["Export"] = this.export;
+        data["PAGE_ID"] = this.pAGE_ID;
+        data["PAGE_NAME"] = this.pAGE_NAME;
+        data["PAGE_ROUTE"] = this.pAGE_ROUTE;
+        data["PARENT_ID"] = this.pARENT_ID;
+        data["PARENT_NAME"] = this.pARENT_NAME;
+        if (Array.isArray(this.pERMISSION_LIST)) {
+            data["PERMISSION_LIST"] = [];
+            for (let item of this.pERMISSION_LIST)
+                data["PERMISSION_LIST"].push(item ? item.toJSON() : undefined as any);
+        }
+        data["PERMISSIONS"] = this.pERMISSIONS;
+        return data;
+    }
+}
+
+export interface IPage_Model {
+    pageNumber?: number;
+    pageSize?: number;
+    sortColumn?: string | undefined;
+    sortDirection?: string | undefined;
+    export?: boolean | undefined;
+    pAGE_ID?: string | undefined;
+    pAGE_NAME?: string | undefined;
+    pAGE_ROUTE?: string | undefined;
+    pARENT_ID?: string | undefined;
+    pARENT_NAME?: string | undefined;
+    pERMISSION_LIST?: Page_Permission_model[] | undefined;
+    pERMISSIONS?: string | undefined;
 }
 
 export class Page_Permission_model implements IPage_Permission_model {
@@ -1900,21 +2058,19 @@ export interface IPage_Permission_model {
     pERMISSION_ID?: string | undefined;
 }
 
-export class Page_model implements IPage_model {
-    pageNumber?: number;
-    pageSize?: number;
-    sortColumn?: string | undefined;
-    sortDirection?: string | undefined;
-    export?: boolean | undefined;
+export class Page_Role_Permission_Model implements IPage_Role_Permission_Model {
+    rOLE_ID?: string | undefined;
     pAGE_ID?: string | undefined;
     pAGE_NAME?: string | undefined;
     pAGE_ROUTE?: string | undefined;
     pARENT_ID?: string | undefined;
-    pARENT_NAME?: string | undefined;
-    pERMISSION_LIST?: Page_Permission_model[] | undefined;
-    pERMISSIONS?: string | undefined;
+    pERMISSION_ID?: string | undefined;
+    pERMISSION_NAME?: string | undefined;
+    dESCRIPTION?: string | undefined;
+    iS_AVAILABLE?: boolean | undefined;
+    iS_GRANTED?: boolean | undefined;
 
-    constructor(data?: IPage_model) {
+    constructor(data?: IPage_Role_Permission_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -1925,70 +2081,56 @@ export class Page_model implements IPage_model {
 
     init(_data?: any) {
         if (_data) {
-            this.pageNumber = _data["PageNumber"];
-            this.pageSize = _data["PageSize"];
-            this.sortColumn = _data["SortColumn"];
-            this.sortDirection = _data["SortDirection"];
-            this.export = _data["Export"];
+            this.rOLE_ID = _data["ROLE_ID"];
             this.pAGE_ID = _data["PAGE_ID"];
             this.pAGE_NAME = _data["PAGE_NAME"];
             this.pAGE_ROUTE = _data["PAGE_ROUTE"];
             this.pARENT_ID = _data["PARENT_ID"];
-            this.pARENT_NAME = _data["PARENT_NAME"];
-            if (Array.isArray(_data["PERMISSION_LIST"])) {
-                this.pERMISSION_LIST = [] as any;
-                for (let item of _data["PERMISSION_LIST"])
-                    this.pERMISSION_LIST!.push(Page_Permission_model.fromJS(item));
-            }
-            this.pERMISSIONS = _data["PERMISSIONS"];
+            this.pERMISSION_ID = _data["PERMISSION_ID"];
+            this.pERMISSION_NAME = _data["PERMISSION_NAME"];
+            this.dESCRIPTION = _data["DESCRIPTION"];
+            this.iS_AVAILABLE = _data["IS_AVAILABLE"];
+            this.iS_GRANTED = _data["IS_GRANTED"];
         }
     }
 
-    static fromJS(data: any): Page_model {
+    static fromJS(data: any): Page_Role_Permission_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new Page_model();
+        let result = new Page_Role_Permission_Model();
         result.init(data);
         return result;
     }
 
     toJSON(data?: any) {
         data = typeof data === 'object' ? data : {};
-        data["PageNumber"] = this.pageNumber;
-        data["PageSize"] = this.pageSize;
-        data["SortColumn"] = this.sortColumn;
-        data["SortDirection"] = this.sortDirection;
-        data["Export"] = this.export;
+        data["ROLE_ID"] = this.rOLE_ID;
         data["PAGE_ID"] = this.pAGE_ID;
         data["PAGE_NAME"] = this.pAGE_NAME;
         data["PAGE_ROUTE"] = this.pAGE_ROUTE;
         data["PARENT_ID"] = this.pARENT_ID;
-        data["PARENT_NAME"] = this.pARENT_NAME;
-        if (Array.isArray(this.pERMISSION_LIST)) {
-            data["PERMISSION_LIST"] = [];
-            for (let item of this.pERMISSION_LIST)
-                data["PERMISSION_LIST"].push(item ? item.toJSON() : undefined as any);
-        }
-        data["PERMISSIONS"] = this.pERMISSIONS;
+        data["PERMISSION_ID"] = this.pERMISSION_ID;
+        data["PERMISSION_NAME"] = this.pERMISSION_NAME;
+        data["DESCRIPTION"] = this.dESCRIPTION;
+        data["IS_AVAILABLE"] = this.iS_AVAILABLE;
+        data["IS_GRANTED"] = this.iS_GRANTED;
         return data;
     }
 }
 
-export interface IPage_model {
-    pageNumber?: number;
-    pageSize?: number;
-    sortColumn?: string | undefined;
-    sortDirection?: string | undefined;
-    export?: boolean | undefined;
+export interface IPage_Role_Permission_Model {
+    rOLE_ID?: string | undefined;
     pAGE_ID?: string | undefined;
     pAGE_NAME?: string | undefined;
     pAGE_ROUTE?: string | undefined;
     pARENT_ID?: string | undefined;
-    pARENT_NAME?: string | undefined;
-    pERMISSION_LIST?: Page_Permission_model[] | undefined;
-    pERMISSIONS?: string | undefined;
+    pERMISSION_ID?: string | undefined;
+    pERMISSION_NAME?: string | undefined;
+    dESCRIPTION?: string | undefined;
+    iS_AVAILABLE?: boolean | undefined;
+    iS_GRANTED?: boolean | undefined;
 }
 
-export class Permission_model implements IPermission_model {
+export class Permission_Model implements IPermission_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -1998,7 +2140,7 @@ export class Permission_model implements IPermission_model {
     pERMISSION_NAME?: string | undefined;
     dESCRIPTION?: string | undefined;
 
-    constructor(data?: IPermission_model) {
+    constructor(data?: IPermission_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -2020,9 +2162,9 @@ export class Permission_model implements IPermission_model {
         }
     }
 
-    static fromJS(data: any): Permission_model {
+    static fromJS(data: any): Permission_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new Permission_model();
+        let result = new Permission_Model();
         result.init(data);
         return result;
     }
@@ -2041,7 +2183,7 @@ export class Permission_model implements IPermission_model {
     }
 }
 
-export interface IPermission_model {
+export interface IPermission_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -2052,47 +2194,7 @@ export interface IPermission_model {
     dESCRIPTION?: string | undefined;
 }
 
-export class Role_Permission_model implements IRole_Permission_model {
-    rOLE_ID?: string | undefined;
-    pERMISSION_ID?: string | undefined;
-
-    constructor(data?: IRole_Permission_model) {
-        if (data) {
-            for (var property in data) {
-                if (data.hasOwnProperty(property))
-                    (this as any)[property] = (data as any)[property];
-            }
-        }
-    }
-
-    init(_data?: any) {
-        if (_data) {
-            this.rOLE_ID = _data["ROLE_ID"];
-            this.pERMISSION_ID = _data["PERMISSION_ID"];
-        }
-    }
-
-    static fromJS(data: any): Role_Permission_model {
-        data = typeof data === 'object' ? data : {};
-        let result = new Role_Permission_model();
-        result.init(data);
-        return result;
-    }
-
-    toJSON(data?: any) {
-        data = typeof data === 'object' ? data : {};
-        data["ROLE_ID"] = this.rOLE_ID;
-        data["PERMISSION_ID"] = this.pERMISSION_ID;
-        return data;
-    }
-}
-
-export interface IRole_Permission_model {
-    rOLE_ID?: string | undefined;
-    pERMISSION_ID?: string | undefined;
-}
-
-export class Role_model implements IRole_model {
+export class Role_Model implements IRole_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -2101,10 +2203,10 @@ export class Role_model implements IRole_model {
     rOLE_ID?: string | undefined;
     rOLE_NAME?: string | undefined;
     dESCRIPTION?: string | undefined;
-    pERMISSION_LIST?: Role_Permission_model[] | undefined;
+    pERMISSION_LIST?: Role_Permission_Model[] | undefined;
     pERMISSIONS?: string | undefined;
 
-    constructor(data?: IRole_model) {
+    constructor(data?: IRole_Model) {
         if (data) {
             for (var property in data) {
                 if (data.hasOwnProperty(property))
@@ -2126,15 +2228,15 @@ export class Role_model implements IRole_model {
             if (Array.isArray(_data["PERMISSION_LIST"])) {
                 this.pERMISSION_LIST = [] as any;
                 for (let item of _data["PERMISSION_LIST"])
-                    this.pERMISSION_LIST!.push(Role_Permission_model.fromJS(item));
+                    this.pERMISSION_LIST!.push(Role_Permission_Model.fromJS(item));
             }
             this.pERMISSIONS = _data["PERMISSIONS"];
         }
     }
 
-    static fromJS(data: any): Role_model {
+    static fromJS(data: any): Role_Model {
         data = typeof data === 'object' ? data : {};
-        let result = new Role_model();
+        let result = new Role_Model();
         result.init(data);
         return result;
     }
@@ -2159,7 +2261,7 @@ export class Role_model implements IRole_model {
     }
 }
 
-export interface IRole_model {
+export interface IRole_Model {
     pageNumber?: number;
     pageSize?: number;
     sortColumn?: string | undefined;
@@ -2168,8 +2270,48 @@ export interface IRole_model {
     rOLE_ID?: string | undefined;
     rOLE_NAME?: string | undefined;
     dESCRIPTION?: string | undefined;
-    pERMISSION_LIST?: Role_Permission_model[] | undefined;
+    pERMISSION_LIST?: Role_Permission_Model[] | undefined;
     pERMISSIONS?: string | undefined;
+}
+
+export class Role_Permission_Model implements IRole_Permission_Model {
+    rOLE_ID?: string | undefined;
+    pERMISSION_ID?: string | undefined;
+
+    constructor(data?: IRole_Permission_Model) {
+        if (data) {
+            for (var property in data) {
+                if (data.hasOwnProperty(property))
+                    (this as any)[property] = (data as any)[property];
+            }
+        }
+    }
+
+    init(_data?: any) {
+        if (_data) {
+            this.rOLE_ID = _data["ROLE_ID"];
+            this.pERMISSION_ID = _data["PERMISSION_ID"];
+        }
+    }
+
+    static fromJS(data: any): Role_Permission_Model {
+        data = typeof data === 'object' ? data : {};
+        let result = new Role_Permission_Model();
+        result.init(data);
+        return result;
+    }
+
+    toJSON(data?: any) {
+        data = typeof data === 'object' ? data : {};
+        data["ROLE_ID"] = this.rOLE_ID;
+        data["PERMISSION_ID"] = this.pERMISSION_ID;
+        return data;
+    }
+}
+
+export interface IRole_Permission_Model {
+    rOLE_ID?: string | undefined;
+    pERMISSION_ID?: string | undefined;
 }
 
 export class ApiException extends Error {

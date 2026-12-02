@@ -1,7 +1,7 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useNotification } from "../../../scenes/global/Snackbar";
 import { useEffect, useState } from "react";
-import { Allcode_model, Page_model, Permission_model, type IAllcode_model, type IPage_model, type IPermission_model } from "../../../api/api-client";
+import { Allcode_Model, Page_Model, Permission_Model, type IAllcode_Model, type IPage_Model, type IPermission_Model } from "../../../api/api-client";
 import { _AllcodeService, _PageService, _PermissionService } from "../../../api/apiClient";
 import LoadingError from "../../../scenes/global/LoadingError";
 import { Autocomplete, Box, Button, Card, CardContent, CardHeader, Checkbox, FormControlLabel, FormGroup, Grid, TextField } from "@mui/material";
@@ -22,11 +22,11 @@ function PageEdit() {
     const pageId = searchParams.get("PAGE_ID");
     const isEdit = pageId !== null && pageId !== ""; //Kiểm tra xem có mã page hay không
     const [notFound, setNotFound] = useState(false);
-    const [page, setPage] = useState<IPage_model>(); //Chỉ dùng cho Edit
+    const [page, setPage] = useState<IPage_Model>(); //Chỉ dùng cho Edit
     const [submitted, setSubmitted] = useState(true); //Chỉ cho save khi các field không lỗi
-    const [permissions, setPermissions] = useState<IPermission_model[]>([]);
-    const [selectedPermissions, setSelectedPermissions] = useState<IPermission_model[]>([]);
-    const [pageParent, setPageParent] = useState<IAllcode_model[]>([]); //Dùng để lưu thông tin trang cha
+    const [permissions, setPermissions] = useState<IPermission_Model[]>([]);
+    const [selectedPermissions, setSelectedPermissions] = useState<IPermission_Model[]>([]);
+    const [pageParent, setPageParent] = useState<IAllcode_Model[]>([]); //Dùng để lưu thông tin trang cha
 
     function handlePermissionChange(permission, isChecked){
         setSelectedPermissions((prev) => {
@@ -67,7 +67,7 @@ function PageEdit() {
                     });
                     setNotFound(true);
                 } else {
-                    const editData = data.result as IPage_model;
+                    const editData = data.result as IPage_Model;
                     setPage(editData);
                     setSelectedPermissions(editData.PERMISSION_LIST ?? []);
                 }
@@ -82,7 +82,7 @@ function PageEdit() {
         }
 
         async function getPermissions() {
-            const searchModel = new Permission_model({
+            const searchModel = new Permission_Model({
                 export: true
             });
             const data = await _PermissionService.pERMISSION_SEARCH(searchModel)
@@ -90,7 +90,7 @@ function PageEdit() {
         }
         async function fecthPageParentOption() {
             const pageParentOptionData = await _AllcodeService.aLLCODE_SEARCH(
-                new Allcode_model(
+                new Allcode_Model(
                     {
                         cDNAME: "PARENT_PAGE",
                         cDTYPE: "PAGE"
@@ -158,7 +158,7 @@ function PageEdit() {
             page.pERMISSIONS = selectedPermissions.map(per => per.PERMISSION_ID).join(",");
             page.pARENT_ID = (page.pARENT_ID == "" || page.pARENT_ID == null) ? null : page.pARENT_ID;
 
-            const createResult = await _PageService.pAGE_CREATE(new Page_model(page))
+            const createResult = await _PageService.pAGE_CREATE(new Page_Model(page))
             showNotification({
                 title: createResult.responseCode != 200 ? "Save fail" : "Save success",
                 message: createResult.responseMessage,

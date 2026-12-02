@@ -1,15 +1,15 @@
 import { Box, Button, Card, CardContent, CardHeader, Grid, TextField, Link, Autocomplete, Chip, Select, MenuItem } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
-import { Permission_model, Role_model, Role_Permission_model, type IPermission_model, type IRole_model } from "../../../api/api-client";
+import { Permission_Model, Role_Model, Role_Permission_Model, type IPermission_Model, type IRole_Model } from "../../../api/api-client";
 import { _PermissionService, _RoleService } from "../../../api/apiClient";
 import { DataTable } from "../../../components/DataTables/DataTable";
 import type { Column } from "../../../components/DataTables/types";
 
 export default function RoleSearch() {
-    const [permissionOption, setPermissionOption] = useState<IPermission_model[]>();
+    const [permissionOption, setPermissionOption] = useState<IPermission_Model[]>();
     useEffect(() => {
         const fecthPermissionOption = async () => {
-            const permissionOptionData = await _PermissionService.pERMISSION_SEARCH(new Permission_model());
+            const permissionOptionData = await _PermissionService.pERMISSION_SEARCH(new Permission_Model());
             setPermissionOption(permissionOptionData.result.data);
 
         };
@@ -17,7 +17,7 @@ export default function RoleSearch() {
     }, []);
 
     // Khởi tạo tham số search
-    const [searchParams, setSearchParams] = useState<IRole_model>({
+    const [searchParams, setSearchParams] = useState<IRole_Model>({
         rOLE_ID: null,
         rOLE_NAME: "",
         dESCRIPTION: "",
@@ -27,9 +27,9 @@ export default function RoleSearch() {
     });
 
     // Dùng để gọi api, sẽ chỉ gọi api khi appliedSearch thay đổi (Lưu ý: museumSearch chỉ lưu state của search trên UI, chưa gọi api)
-    const [appliedSearch, setAppliedSearch] = useState<IRole_model>({});
+    const [appliedSearch, setAppliedSearch] = useState<IRole_Model>({});
 
-    const handleFetchRoleData = useCallback(async (params: IRole_model) => {
+    const handleFetchRoleData = useCallback(async (params: IRole_Model) => {
         let permissions = ""
         if (params.pERMISSION_LIST?.length > 0)
         {
@@ -39,7 +39,7 @@ export default function RoleSearch() {
                     .join(",")
         }
                 
-        const searchModel = new Role_model({
+        const searchModel = new Role_Model({
             pageNumber: params.pageNumber,
             pageSize: params.pageSize,
             sortColumn: params.sortColumn,
@@ -62,7 +62,7 @@ export default function RoleSearch() {
     }
 
     function handleClear() {
-        const emptyState: IRole_model = {
+        const emptyState: IRole_Model = {
             rOLE_ID: null,
             rOLE_NAME: "",
             dESCRIPTION: "",
@@ -73,7 +73,7 @@ export default function RoleSearch() {
     };
 
     // Các cột trong table
-    const columns: Column<IRole_model>[] = [
+    const columns: Column<IRole_Model>[] = [
         {
             id: 'ROLE_ID',
             key: 'ROLE_ID',
@@ -208,7 +208,7 @@ export default function RoleSearch() {
                                             ...prev,
                                             pERMISSION_LIST: newValue.map(
                                                 (permission) =>
-                                                    new Role_Permission_model({
+                                                    new Role_Permission_Model({
                                                         pERMISSION_ID: permission.PERMISSION_ID,
                                                     })
                                             ),
@@ -261,7 +261,7 @@ export default function RoleSearch() {
             <Card elevation={2}>
                 <CardContent>
                     <Box>
-                        <DataTable<IRole_model, IRole_model>
+                        <DataTable<IRole_Model, IRole_Model>
                             columns={columns}
                             fetchData={handleFetchRoleData}
                             externalFilters={appliedSearch}

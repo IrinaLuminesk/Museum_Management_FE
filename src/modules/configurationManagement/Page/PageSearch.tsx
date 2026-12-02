@@ -1,19 +1,19 @@
 import { Box, Button, Card, CardHeader, CardContent, Grid, TextField, Autocomplete, Link } from "@mui/material";
 import { useCallback, useEffect, useState } from "react";
-import { Allcode_model, Page_model, type IAllcode_model, type IPage_model } from "../../../api/api-client";
+import { Allcode_Model, Page_Model, type IAllcode_Model, type IPage_Model } from "../../../api/api-client";
 import { _AllcodeService, _PageService } from "../../../api/apiClient";
 import { DataTable } from "../../../components/DataTables/DataTable";
 import type { Column } from "../../../components/DataTables/types";
 function PageSearch() {
 
-    const [pageParent, setPageParent] = useState<IAllcode_model[]>([
+    const [pageParent, setPageParent] = useState<IAllcode_Model[]>([
         // {cD_VAL: null, cONTENT: "--All--"}
     ])
 
     useEffect(() => {
         const fecthPageParentOption = async () => {
             const pageParentOptionData = await _AllcodeService.aLLCODE_SEARCH(
-                new Allcode_model(
+                new Allcode_Model(
                     {
                         cDNAME: "PARENT_PAGE",
                         cDTYPE: "PAGE"
@@ -32,7 +32,7 @@ function PageSearch() {
 
 
     // Khởi tạo tham số search
-    const [searchParams, setSearchParams] = useState<IPage_model>({
+    const [searchParams, setSearchParams] = useState<IPage_Model>({
         pAGE_ID: null,
         pAGE_NAME: "",
         pAGE_ROUTE: "",
@@ -42,10 +42,10 @@ function PageSearch() {
     });
 
     // Dùng để gọi api, sẽ chỉ gọi api khi appliedSearch thay đổi (Lưu ý: museumSearch chỉ lưu state của search trên UI, chưa gọi api)
-    const [appliedSearch, setAppliedSearch] = useState<IPage_model>({});
+    const [appliedSearch, setAppliedSearch] = useState<IPage_Model>({});
 
-    const handleFetchPageData = useCallback(async (params: IPage_model) => {
-        const searchModel = new Page_model({
+    const handleFetchPageData = useCallback(async (params: IPage_Model) => {
+        const searchModel = new Page_Model({
             pageNumber: params.pageNumber,
             pageSize: params.pageSize,
             sortColumn: params.sortColumn,
@@ -69,7 +69,7 @@ function PageSearch() {
     }
 
     function handleClear() {
-        const emptyState: IPage_model = {
+        const emptyState: IPage_Model = {
             pAGE_ID: null,
             pAGE_NAME: "",
             pAGE_ROUTE: "",
@@ -81,7 +81,7 @@ function PageSearch() {
     };
 
     // Các cột trong table
-    const columns: Column<IPage_model>[] = [
+    const columns: Column<IPage_Model>[] = [
         {
             id: 'PAGE_ID',
             key: 'PAGE_ID',
@@ -250,7 +250,7 @@ function PageSearch() {
             <Card elevation={2}>
                 <CardContent>
                     <Box>
-                        <DataTable<IPage_model, IPage_model>
+                        <DataTable<IPage_Model, IPage_Model>
                             columns={columns}
                             fetchData={handleFetchPageData}
                             externalFilters={appliedSearch}

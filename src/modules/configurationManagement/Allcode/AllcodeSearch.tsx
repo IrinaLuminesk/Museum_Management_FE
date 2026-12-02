@@ -6,7 +6,7 @@ import { DataTable } from '../../../components/DataTables/DataTable';
 import type { Column } from '../../../components/DataTables/types';
 import { useNavigate } from "react-router-dom";
 import { useNotification } from '../../../scenes/global/Snackbar';
-import { Allcode_model, type IAllcode_model } from '../../../api/api-client';
+import { Allcode_Model, type IAllcode_Model } from '../../../api/api-client';
 import { _AllcodeService } from '../../../api/apiClient';
 
 import { DeleteConfirmationModal } from '../../../components/DeleteConfirmationModal/DeleteConfirmationModal';
@@ -15,7 +15,7 @@ function AllcodeSearch() {
     const navigate = useNavigate()
 
     // Khởi tạo tham số search
-    const [searchParams, setSearchParams] = useState<IAllcode_model>({
+    const [searchParams, setSearchParams] = useState<IAllcode_Model>({
         aLLCODE_ID: null,
         cD_VAL: "",
         cDNAME: "",
@@ -26,10 +26,10 @@ function AllcodeSearch() {
     });
 
     // Dùng để gọi api, sẽ chỉ gọi api khi appliedSearch thay đổi (Lưu ý: museumSearch chỉ lưu state của search trên UI, chưa gọi api)
-    const [appliedSearch, setAppliedSearch] = useState<IAllcode_model>({});
+    const [appliedSearch, setAppliedSearch] = useState<IAllcode_Model>({});
 
-    const handleFetchAllcodeData = useCallback(async (params: IAllcode_model) => {
-        const searchModel = new Allcode_model({
+    const handleFetchAllcodeData = useCallback(async (params: IAllcode_Model) => {
+        const searchModel = new Allcode_Model({
             pageNumber: params.pageNumber,
             pageSize: params.pageSize,
             sortColumn: params.sortColumn,
@@ -54,7 +54,7 @@ function AllcodeSearch() {
     }
 
     function handleClear() {
-        const emptyState: IAllcode_model = {
+        const emptyState: IAllcode_Model = {
             aLLCODE_ID: null,
             cD_VAL: "",
             cDNAME: "",
@@ -67,7 +67,7 @@ function AllcodeSearch() {
     };
 
     // Các cột trong table
-    const columns: Column<IAllcode_model>[] = [
+    const columns: Column<IAllcode_Model>[] = [
         {
             id: 'ALLCODE_ID_Check',
             key: 'ALLCODE_ID',
@@ -126,10 +126,10 @@ function AllcodeSearch() {
         }
     ];
 
-    const [selected, setSelected] = useState<IAllcode_model[]>([]);
+    const [selected, setSelected] = useState<IAllcode_Model[]>([]);
 
     const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-    const modalColumns: Column<IAllcode_model>[] = [
+    const modalColumns: Column<IAllcode_Model>[] = [
         {
             id: 'ALLCODE_ID',
             key: 'ALLCODE_ID',
@@ -327,7 +327,7 @@ function AllcodeSearch() {
                 <Card elevation={2}>
                     <CardContent>
                         <Box>
-                            <DataTable<IAllcode_model, IAllcode_model>
+                            <DataTable<IAllcode_Model, IAllcode_Model>
                                 columns={columns}
                                 fetchData={handleFetchAllcodeData}
                                 externalFilters={appliedSearch}

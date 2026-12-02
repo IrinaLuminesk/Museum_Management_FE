@@ -46,4 +46,5 @@ export interface DataTableProps<T, TParams extends BaseQueryParams> {
 
   selected?: T[]; //Dùng để lưu trữ các object được user check trong trường hợp sử dụng checkbox 
   setSelected?: React.Dispatch<React.SetStateAction<T[]>>; //Dùng để set các object được user check trong trường hợp sử dụng checkbox
+  selectionMode?: string; //Dùng để chọn chế độ chọn, single chỉ cho phép chọn 1, multiple cho chọn nhiều
 }

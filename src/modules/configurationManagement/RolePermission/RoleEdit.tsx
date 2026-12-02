@@ -2,7 +2,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { _PermissionService, _RoleService } from "../../../api/apiClient";
 import { useNotification } from "../../../scenes/global/Snackbar";
 import { useEffect, useState } from "react";
-import { type IPermission_model, Permission_model, Role_model, type IRole_model } from "../../../api/api-client";
+import { type IPermission_Model, Permission_Model, Role_Model, type IRole_Model } from "../../../api/api-client";
 import { Box, Button, Card, CardContent, CardHeader, Checkbox, FormControlLabel, FormGroup, Grid, TextField } from "@mui/material";
 import LoadingError from "../../../scenes/global/LoadingError";
 import { getFieldError, getFieldHelperText, isEmpty2 } from "../../../utils/utils";
@@ -23,10 +23,10 @@ function RoleEdit(){
 
     const isEdit = roleId !== null && roleId !== ""; //Kiểm tra xem có mã role hay không
     const [notFound, setNotFound] = useState(false);
-    const [role, setRole] = useState<IRole_model>(); //Chỉ dùng cho Edit
+    const [role, setRole] = useState<IRole_Model>(); //Chỉ dùng cho Edit
     const [submitted, setSubmitted] = useState(true); //Chỉ cho save khi các field không lỗi
-    const [permissions, setPermissions] = useState<IPermission_model[]>([]);
-    const [selectedPermissions, setSelectedPermissions] = useState<IPermission_model[]>([]);
+    const [permissions, setPermissions] = useState<IPermission_Model[]>([]);
+    const [selectedPermissions, setSelectedPermissions] = useState<IPermission_Model[]>([]);
 
     function handlePermissionChange(permission, isChecked){
         setSelectedPermissions((prev) => {
@@ -67,7 +67,7 @@ function RoleEdit(){
                     });
                     setNotFound(true);
                 } else {
-                    const editData = data.result as IRole_model; 
+                    const editData = data.result as IRole_Model; 
                     setRole(editData);
                     setSelectedPermissions(editData.PERMISSION_LIST ?? []);
                 }
@@ -82,7 +82,7 @@ function RoleEdit(){
         }
 
         async function getPermissions() {
-            const searchModel = new Permission_model({
+            const searchModel = new Permission_Model({
                 export: true
             });
             const data = await _PermissionService.pERMISSION_SEARCH(searchModel)
@@ -144,7 +144,7 @@ function RoleEdit(){
         if(selectedPermissions.length > 0)
         {
             role.pERMISSIONS = selectedPermissions.map(per => per.PERMISSION_ID).join(",");
-            const createResult = await _RoleService.rOLE_CREATE(new Role_model(role))
+            const createResult = await _RoleService.rOLE_CREATE(new Role_Model(role))
             showNotification({
                 title: createResult.responseCode != 200 ? "Save fail" : "Save success",
                 message: createResult.responseMessage,

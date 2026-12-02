@@ -1,14 +1,25 @@
 import { Box, Card, CardContent, CardHeader, Grid, IconButton, TextField } from "@mui/material";
-import { useEffect, useState } from "react";
-import { Role_model, type IRole_model } from "../../../api/api-client";
-import { _RoleService } from "../../../api/apiClient";
+import { useEffect, useMemo, useState } from "react";
+import { Page_Permission_model, Page_Role_Permission_Model, type IRole_Model } from "../../../api/api-client";
+import { _PageRolePermissionService, _RoleService } from "../../../api/apiClient";
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined';
 import RoleSearchModal from "../../../components/RoleSearchModal/RoleSearchModal";
+import PermissionTables from "../../../components/PermissionTables/PermissionTables";
 function PagePermissionSearch() {
     const [isRoleModalOpen, setIsRoleModalOpen] = useState<boolean>(false);
     const handleRoleSearch = () => {
         setIsRoleModalOpen(true);
     };
+    // Khởi tạo tham số search (Để tạm, mai sửa)
+    const [searchParams, setSearchParams] = useState<string>("");
+    const [selectRole, setselectRole] = useState<IRole_Model[]>([]);
+    const handleSelect = (role: IRole_Model[]) => {
+        if(role.length == 0 || role == null) return;
+        setselectRole(role);
+        setSearchParams(role[0].ROLE_ID + " - " + role[0].ROLE_NAME);
+        setIsRoleModalOpen(false);
+    };
+
 
     return (
         <>
@@ -36,6 +47,7 @@ function PagePermissionSearch() {
                                         size="small"
                                         label="Role"
                                         disabled
+                                        value={searchParams}
                                     />
 
                                     <IconButton
@@ -58,9 +70,26 @@ function PagePermissionSearch() {
                 </CardContent>
             </Card>
 
+            <Card elevation={2}>
+                <CardContent>
+                    <Box>
+                        {/* <PermissionTable
+                            data={data}
+                            pages={pages}
+                            permissions={permissions}
+                            onPermissionChange={handlePermissionChange}
+                        /> */}
+                        <PermissionTables role={selectRole[0]} />
+                    </Box>
+                </CardContent>
+            </Card>
+
             <RoleSearchModal
                 open={isRoleModalOpen}
                 onClose={() => setIsRoleModalOpen(false)}
+                onSelect={handleSelect}
+                selected={selectRole}
+                setSelected={setselectRole}
             />
         </>
     )

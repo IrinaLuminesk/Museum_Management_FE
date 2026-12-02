@@ -5,7 +5,7 @@ import LoadingError from "../../../scenes/global/LoadingError";
 import { Box, Button, Card, CardContent, CardHeader, Grid, TextField } from "@mui/material";
 import { useNotification } from "../../../scenes/global/Snackbar";
 import { _AllcodeService } from "../../../api/apiClient";
-import { Allcode_model, type IAllcode_model } from "../../../api/api-client";
+import { Allcode_Model, type IAllcode_Model } from "../../../api/api-client";
 import { isEmpty2, getFieldError, getFieldHelperText } from "../../../utils/utils";
 
 async function getAllcode(id) {
@@ -22,7 +22,7 @@ function AllcodeEdit() {
 
     const isEdit = allcodeId !== null && allcodeId !== ""; //Kiểm tra xem có mã allcode hay không
     const [notFound, setNotFound] = useState(false);
-    const [allcode, setAllcode] = useState<IAllcode_model>(); //Chỉ dùng cho Edit
+    const [allcode, setAllcode] = useState<IAllcode_Modal>(); //Chỉ dùng cho Edit
     const [submitted, setSubmitted] = useState(true); //Chỉ cho save khi các field không lỗi
 
 
@@ -51,7 +51,7 @@ function AllcodeEdit() {
                     });
                     setNotFound(true);
                 } else {
-                    setAllcode(data.result as IAllcode_model);
+                    setAllcode(data.result as IAllcode_Model);
                 }
             } catch {
                 if (!cancelled) {
@@ -99,7 +99,7 @@ function AllcodeEdit() {
             return;
         }
         setSubmitted(true);
-        const createResult = await _AllcodeService.aLLCODE_CREATE(new Allcode_model(allcode))
+        const createResult = await _AllcodeService.aLLCODE_CREATE(new Allcode_Model(allcode))
         showNotification({
             title: createResult.responseCode != 200 ? "Save fail" : "Save success",
             message: createResult.responseMessage,

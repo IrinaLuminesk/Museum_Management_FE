@@ -16,6 +16,7 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
     autoFetch=true,
     selected,
     setSelected,
+    selectionMode="multiple"
 }: DataTableProps<T, TParams>) {
 
     const [data, setData] = useState<T[]>([]);
@@ -102,7 +103,12 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                     item => getRowId(item) !== rowId
                 );
             }
-
+            
+            // Chọn 1
+            if(selectionMode == "single"){
+                return [row];
+            }
+            // Chọn nhiều
             return [...prev, row];
         });
     };
@@ -206,13 +212,17 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                                                 borderBottom: '1px solid rgba(0, 0, 0, 1)',
                                                 width: col.width,
                                                 minWidth: col.minWidth,
+                                                textAlign: 'center',
+                                                verticalAlign: 'middle',
                                             }}
                                         >
-                                            <Checkbox
-                                                checked={allSelected}
-                                                indeterminate={someSelected}
-                                                onChange={handleSelectAll}
-                                            />
+                                            {selectionMode === 'multiple' && (
+                                                <Checkbox
+                                                    checked={allSelected}
+                                                    indeterminate={someSelected}
+                                                    onChange={handleSelectAll}
+                                                />
+                                            )}
                                         </TableCell>
                                     )
                                 }
@@ -283,6 +293,8 @@ export function DataTable<T extends Record<string, any>, TParams extends BaseQue
                                                         borderBottom: '1px solid rgba(0, 0, 0, 1)',
                                                         width: col.width,
                                                         minWidth: col.minWidth,
+                                                        textAlign: 'center',
+                                                        verticalAlign: 'middle',
                                                     }}
                                                 >
                                                     <Checkbox

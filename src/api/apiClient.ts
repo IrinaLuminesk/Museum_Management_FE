@@ -3,6 +3,7 @@ import {
   AllcodeClient,
   MuseumClient,
   PageClient,
+  PageRolePermissionClient,
   PermissionClient,
   RoleClient,
 } from "./api-client";
@@ -20,6 +21,9 @@ export const _MuseumService =
 
 export const _PageService =
   new PageClient(API_BASE_URL, apiAxios);
+
+export const _PageRolePermissionService =
+  new PageRolePermissionClient(API_BASE_URL, apiAxios);
 
 export const _PermissionService =
   new PermissionClient(API_BASE_URL, apiAxios);
