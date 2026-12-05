@@ -14,9 +14,9 @@ function LoadingError({defaultMessage = ""}) {
     const message = isRouteErrorResponse(error)
         ? error.statusText || error.data?.message || `Error ${error.status}`
         : error instanceof Error
-            ? error.message
+            ? error
             : "Something went wrong.";
-
+    console.log(error)
     return (
         <Box
             sx={{

@@ -10,6 +10,9 @@ function PermissionTables({role} : Page_Role_Permission_Props){
     const [error, setError] = useState<string | null>(null);
 
     const [data, setData] = useState<IPage_Role_Permission_Model[]>([]);
+    const [pageNumber, setPageNumber] = useState(0);
+    const [pageSize, setPageSize] = useState(5);
+    
     useEffect(() => {
         if (!role) return;
         const fetchPermissionData = async () => {
@@ -63,24 +66,6 @@ function PermissionTables({role} : Page_Role_Permission_Props){
             item,
         ])
     );
-    // Nhớ Fix Pagination
-    const [totalRows, setTotalRows] = useState<number>();
-    const [pageSize, setPageSize] = useState(2);
-    const [pageNumber, setPageNumber] = useState(1);
-    
-    const handleChangePage = (
-        _event: unknown,
-        newPage: number
-    ) => {
-        setPageNumber(newPage + 1);
-    };
-
-    const handleChangeRowsPerPage = (
-        event: React.ChangeEvent<HTMLInputElement>
-    ) => {
-        setPageSize(parseInt(event.target.value, 10));
-        setPageNumber(1);
-    };
 
 
     const handlePermissionChange = (
@@ -99,6 +84,15 @@ function PermissionTables({role} : Page_Role_Permission_Props){
             )
         );
     };
+
+    const paginatedPages = useMemo(() => {
+        const startIndex = pageNumber * pageSize;
+
+        return pages.slice(
+            startIndex,
+            startIndex + pageSize
+        );
+    }, [pages, pageNumber, pageSize]);
 
     return (
         <>
@@ -190,10 +184,10 @@ function PermissionTables({role} : Page_Role_Permission_Props){
                     ) : (
                         <TableBody>
                             {
-                                pages.map((page, pageIndex) => (
+                                paginatedPages.map((page, pageIndex) => (
                                     <TableRow
                                         hover
-                                        key={pageIndex}
+                                        key={page.PAGE_ID}
                                         sx={{ '&:last-child td, &:last-child th': { borderBottom: 0 } }}>
                                         <TableCell sx={{
                                             borderRight:
@@ -267,13 +261,16 @@ function PermissionTables({role} : Page_Role_Permission_Props){
                 </Table>
             </TableContainer>
             <TablePagination
-                rowsPerPageOptions={[5, 10, 20]}
                 component="div"
-                count={totalRows}
+                count={pages.length}
+                page={pageNumber}
+                onPageChange={(_, newPage) => setPageNumber(newPage)}
                 rowsPerPage={pageSize}
-                page={pageNumber - 1}
-                onPageChange={handleChangePage}
-                onRowsPerPageChange={handleChangeRowsPerPage}
+                onRowsPerPageChange={(event) => {
+                    setPageSize(parseInt(event.target.value, 10));
+                    setPageNumber(0);
+                }}
+                rowsPerPageOptions={[5, 10, 25, 50]}
             />
         </>
     )
